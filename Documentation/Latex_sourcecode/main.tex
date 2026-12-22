@@ -1,0 +1,1125 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec, blindtext, color, float}
+% \usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{pdflscape}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{listings}
+
+\definecolor{CoverPageColor}{RGB}{6, 60, 55}
+
+\titleformat
+  {\chapter}
+  [display]
+  {\centering\bfseries\Huge}
+  {Chapter \thechapter}
+  {0pt}
+  {\centering}
+
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titlespacing*{\section}{0pt}{2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex}{1ex}
+
+\begin{document}
+\begin{landscape}
+\include{Coverpage11}
+\end{landscape}
+
+\pagecolor{white}
+\color{black}
+% ===== Begin Front_Matter.tex =====
+\pagenumbering{gobble}
+\begin{center}
+
+% Project Report on \\[0.2cm]
+% {\Huge \textbf{An Agentic AI-Based Framework for
+% Automated Industrial Anomaly
+% Detection and PPE Compliance
+% Verification}}\\[0.2cm]
+Project Report on \\[0.1cm]
+{\Large \textbf{An Agentic AI-Based Framework for Automated Industrial Anomaly Detection and PPE Compliance Verification}\par}\vspace{0.2cm}
+
+{\large Submitted for the Course} \\
+{\Large \textbf{\textit{Machine Learning Projects with Python \\ (CSE4192)}\\[0.3cm]}}
+
+\textbf{\textit{Submitted by:}}\\[0.15cm]
+{\large
+\begin{tabular}{@{}l l@{}}
+\textbf{Priyanshu Pratik}     & \textbf{Regd. No: 2341016436} \\[0.05cm]
+\textbf{Tushar Mallick}       & \textbf{Regd. No: 2341013092} \\[0.05cm]
+\textbf{Aditya Prasad Mishra} & \textbf{Regd. No: 2341013147} \\[0.05cm]
+\textbf{Sarbajeet Sahoo}      & \textbf{Regd. No: 2341019148} \\
+\end{tabular}
+}\\[0.5cm]
+\textbf{\textit{Supervised by:}}\\[0.15cm]
+
+{\large \textbf{Dr. Abdul Atif Khan}} \\
+\textbf{Designation} (\textbf{Assistant Professor})\\[0.3cm]
+\includegraphics[width=3.8cm]{logo.png}\\[0.3cm]
+
+{ \large \textbf{Centre for Artificial Intelligence \\ \& Machine Learning}}\\
+{ {Department of Computer Science \& Engineering}}\\
+{ {Faculty of Engineering and Technology}}\\
+\Large
+{\textbf{Siksha ‘O’ Anusandhan \\ (Deemed to be University)}}\\
+{Bhubaneswar, Odisha}\\
+{\small December 2026}
+
+\end{center}
+
+\setstretch{1.5}
+
+% \chapter*{CERTIFICATE}
+
+% \begin{center}
+% 	\includegraphics[width=5cm]{logo.png}
+% \end{center} 
+
+% \noindent This is to certify that the project report titled “\textbf{An Agentic AI-Based Framework for Automated Industrial Anomaly Detection and PPE Compliance Verification}” being submitted by \textbf{Priyanshu Pratik, Tushar Mallick, Aditya Prasad Mishra and Sarbajeet Sahoo} of \textbf{Section - XX} to the \textbf{Institute of Technical Education and Research, Siksha ‘O’ Anusandhan (Deemed to be University) }, Bhubaneswar for the partial fulfillment for the course on \textbf{Machine Learning Projects with Python (CSE4192)} is a record of original confide work carried out by them under my supervision and guidance. The project work, in my opinion, has reached the requisite standard fulfilling the requirements for the Degree of \textbf{Bachelor of Technology} in \textbf{Computer Science \& Engineering (Specialization: Artificial Intelligence \& Machine Learning)}. \\[0.3cm]
+
+% \noindent The results contained in this project work have not been submitted in part or full to any other University or Institute for the award of any degree or diploma.
+
+% \vfill{}
+
+% \noindent\begin{tabular}{p{15cm} p{0.0cm}}
+% \rule{6.2cm}{0.5pt} & \\
+% \textbf{Dr. Abdul Atif Khan} &\\
+% Assistant Professor &\\
+% Centre for Artificial Intelligence and Machine Learning &\\
+% Department of Computer Science \& Engineering &\\
+% Faculty of Engineering \& Technology, Institute of Technical Education and Research &\\
+% \textbf{Siksha `O' Anusandhan (Deemed to be University),  Bhubaneswar}
+% &\\
+% \end{tabular}
+% \chapter*{CERTIFICATE}
+
+% \begin{center}
+% 	\includegraphics[width=5cm]{Logo.png}
+% \end{center} 
+
+
+
+% \noindent This is to certify that the project report titled “\textbf{An Agentic AI-Based Framework for Automated Industrial Anomaly Detection and PPE Compliance Verification}” being submitted by \textbf{Priyanshu Pratik, Tushar Mallick, Aditya Prasad Mishra and Sarbajeet Sahoo} of \textbf{Section - XX} to the \textbf{Institute of Technical Education and Research, Siksha ‘O’ Anusandhan (Deemed to be University) }, Bhubaneswar for the partial fulfillment for the course on \textbf{Machine Learning Projects with Python (CSE4192)} is a record of original confide work carried out by them under my supervision and guidance. The project work, in my opinion, has reached the requisite standard fulfilling the requirements for the Degree of \textbf{Bachelor of Technology} in \textbf{Computer Science \& Engineering (Specialization: Artificial Intelligence \& Machine Learning)}. \\[0.3cm]
+
+% \noindent The results contained in this project work have not been submitted in part or full to any other University or Institute for the award of any degree or diploma.
+
+% \vfill{}
+
+% \noindent\begin{tabular}{p{15cm} p{0.0cm}}
+% \rule{6.2cm}{0.5pt} & \\
+% \textbf{NAME OF SUPERVISOR} &\\
+% Designation &\\
+% Centre for Artificial Intelligence and Machine Learning &\\
+% Department of Computer Science \& Engineering &\\
+% Faculty of Engineering \& Technology, Institute of Technical Education and Research &\\
+% \textbf{Siksha `O' Anusandhan (Deemed to be University),  Bhubaneswar}
+% &\\
+
+% \end{tabular}
+% \clearpage
+\begingroup
+\setstretch{1.25}
+\vspace*{-1.5cm}
+\chapter*{CERTIFICATE}
+\vspace{-0.8cm}
+
+\begin{center}
+	\includegraphics[width=3cm]{Logo.png}
+\end{center}
+\vspace{-0.2cm}
+
+% \noindent This is to certify that the project report titled ``\textbf{An Agentic AI-Based Framework for Automated Industrial Anomaly Detection and PPE Compliance Verification}'' being submitted by \textbf{Priyanshu Pratik, Tushar Mallick, Aditya Prasad Mishra and Sarbajeet Sahoo} of \textbf{Section - XX} to the \textbf{Institute of Technical Education and Research, Siksha `O' Anusandhan (Deemed to be University)}, Bhubaneswar for the partial fulfillment for the course on \textbf{Machine Learning Projects with Python (CSE4192)} is a record of original bonafide work carried out by them under my supervision and guidance. The project work, in my opinion, has reached the requisite standard fulfilling the requirements for the Degree of \textbf{Bachelor of Technology} in \textbf{Computer Science \& Engineering (Specialization: Artificial Intelligence \& Machine Learning)}.\\[0.25cm]
+
+% \noindent The results contained in this project work have not been submitted in part or full to any other University or Institute for the award of any degree or diploma.
+\noindent This is to certify that the project report titled ``\textbf{An Agentic AI-Based Framework for Automated Industrial Anomaly Detection and PPE Compliance Verification},'' submitted by \textbf{Priyanshu Pratik, Tushar Mallick, Aditya Prasad Mishra, and Sarbajeet Sahoo} of \textbf{Section - 23412A1} to the \textbf{Institute of Technical Education and Research, Siksha `O' Anusandhan (Deemed to be University)}, Bhubaneswar, is a genuine record of work carried out under my supervision and guidance. Submitted in partial fulfillment of the course \textbf{Machine Learning Projects with Python (CSE4192)}, the project meets the required academic standards for the degree of \textbf{Bachelor of Technology} in \textbf{Computer Science \& Engineering (Specialization: Artificial Intelligence \& Machine Learning)}.\\[0.25cm]
+
+\noindent Furthermore, the findings and results presented in this report have not been submitted, in whole or in part, to any other university or institution for the award of any degree or diploma.
+
+\vfill
+
+\singlespacing
+\noindent\begin{tabular}{@{}p{\textwidth}@{}}
+\rule{6.2cm}{0.5pt} \\
+\textbf{Dr. Abdul Atif Khan} \\
+Assistant Professor \\
+Centre for Artificial Intelligence and Machine Learning \\
+Department of Computer Science \& Engineering \\
+Faculty of Engineering \& Technology, Institute of Technical Education and Research \\
+\textbf{Siksha `O' Anusandhan (Deemed to be University), Bhubaneswar}
+\end{tabular}
+\endgroup
+\clearpage
+
+\chapter*{ACKNOWLEDGEMENT}
+
+% \noindent We express our sincere gratitude to our project supervisor, \textbf{Dr. Abdul Atif Khan}, Assistant Professor, for his valuable guidance, encouragement, and academic support throughout this project. We also thank our project coordinators, \textbf{Dr. Rangaballav Pradhan} and \textbf{Dr. Gyana Ranjan Patra}, for their academic direction, review, and supervision during the course of this work.
+
+% \noindent We acknowledge the \textbf{Centre for Artificial Intelligence \& Machine Learning}, Department of Computer Science \& Engineering, Institute of Technical Education and Research (ITER), \textbf{Siksha `O' Anusandhan (Deemed to be University)}, Bhubaneswar, for providing the academic environment and facilities in which this project was developed.
+
+% \noindent We also acknowledge the creators and maintainers of the public datasets and open-source frameworks used in our study, including the \textit{Safety Helmet and Vest} dataset, the \textit{Safety Vests Detection} dataset, Ultralytics YOLOv8, PyTorch, OpenCV, and Streamlit, as well as the researchers whose prior work on industrial anomaly detection and PPE detection informed our methodology. Finally, we thank all our teammates for their collaborative effort in implementation, experimentation, analysis, and documentation.
+\noindent We are deeply grateful to our project supervisor, \textbf{Dr. Abdul Atif Khan}, Assistant Professor, for his steady guidance, encouragement, and support from start to finish. We would also like to thank our project coordinators, \textbf{Dr. Rangaballav Pradhan} and \textbf{Dr. Gyana Ranjan Patra}, for their thoughtful feedback, direction, and oversight at every stage of this work.
+
+\noindent Our sincere thanks go to the \textbf{Centre for Artificial Intelligence \& Machine Learning}, Department of Computer Science \& Engineering, Institute of Technical Education and Research (ITER), \textbf{Siksha `O' Anusandhan (Deemed to be University)}, Bhubaneswar, for providing the facilities and supportive environment that made this project possible.
+
+\noindent We also appreciate the open-source community and the people who created and maintain the datasets and tools we relied on, including the \textit{Safety Helmet and Vest} dataset, the \textit{Safety Vests Detection} dataset, Ultralytics YOLOv8, PyTorch, OpenCV, and Streamlit. Our approach was also shaped by the researchers whose earlier work on industrial anomaly and PPE detection laid the groundwork for this study. Finally, we are thankful for the teamwork and shared dedication across our group in handling the implementation, testing, analysis, and documentation together.
+\vfill
+\begin{center}
+\begin{tabular}{p{5.2cm}p{5.8cm}p{3.2cm}}
+\textbf{Name of Student} & \textbf{Roll No.} & \textbf{Signature} \\[1em]
+Priyanshu Pratik & 2341016436 & \rule{3.2cm}{0.2pt} \\[1em]
+Tushar Mallick & 2341013092 & \rule{3.2cm}{0.2pt} \\[1em]
+Aditya Prasad Mishra & 2341013147 & \rule{3.2cm}{0.2pt} \\[1em]
+Sarbajeet Sahoo & 2341019148 & \rule{3.2cm}{0.2pt} \\[1em]
+\end{tabular}
+\end{center}
+\vspace{1cm}
+\noindent\textbf{Date:} \rule{5cm}{0.2pt} \hfill \textbf{Place:} \rule{5cm}{0.2pt}
+
+\chapter*{DECLARATION}
+We declare that this report presents our own ideas written in our own words. Wherever we have drawn upon the work, ideas, or phrasing of others, we have properly cited and referenced the original sources. We affirm that we have upheld all principles of academic honesty and integrity throughout this submission, and have not misrepresented, fabricated, or falsified any facts, data, or sources. We understand that any breach of these standards may result in disciplinary action by the University and could also lead to penal action from original sources that were not properly credited or used without required permission.
+\vspace{1cm}
+
+\begin{center}
+\begin{tabular}{p{5.2cm}p{5.8cm}p{3.2cm}}
+\textbf{Name of Student} & \textbf{Roll No.} & \textbf{Signature} \\[1em]
+Priyanshu Pratik & 2341016436& \rule{3.2cm}{0.2pt} \\[1em]
+Tushar Mallick & 2341013092& \rule{3.2cm}{0.2pt} \\[1em]
+Aditya Prasad Mishra & 2341013147& \rule{3.2cm}{0.2pt} \\[1em]
+Sarbajeet Sahoo & 2341019148& \rule{3.2cm}{0.2pt} \\[1em]
+\end{tabular}
+\end{center}
+\vspace{1cm}
+\noindent\textbf{Date:} \rule{5cm}{0.2pt} \hfill \textbf{Place:} \rule{5cm}{0.2pt}
+% ===== End Front_Matter.tex =====
+\clearpage
+\newpage
+\chapter*{Abstract}
+
+\noindent This report details the findings from two core studies under the project ``An Agentic AI-Based Framework for Automated Industrial Anomaly Detection and PPE Compliance Verification.''
+
+\noindent In \textbf{Study A} (industrial defect detection), we fitted a PaDiM-style patch-distribution model using frozen, ImageNet-pretrained ResNet-18 features, relying solely on the 209 normal training images from the official MVTec AD \textit{bottle} category. Evaluated on the 83 official test images, the model achieved an image-level AUROC of 0.9976 and a pixel-level AUROC of 0.9821, running at 118.7 ms per image on a CPU. When tested across four synthetic perturbations (at one severity level each), image-level AUROC held steady between 0.9833 and 0.9976, with reduced brightness causing the most noticeable drop. Note that Study A is limited to a single object category; cross-category testing, cross-dataset evaluation (such as VisA), and direct benchmarks against PatchCore or EfficientAD remain outside the scope of this work.
+
+\noindent In \textbf{Study B} (PPE compliance verification), we trained a detector to identify helmets and safety vests on construction sites and integrated it into an OpenCV and Streamlit inference pipeline that maps each detection to individual workers. Using the Kaggle \textit{Safety Helmet and Vest} dataset (1,754 images across 2 classes), a YOLOv8s model fine-tuned at 640 px reached a test mAP50 of 0.912 and a mAP50-95 of 0.690 across 247 test images (single seed). Scaling the input resolution up to 960 px offered no meaningful accuracy improvement while roughly doubling inference latency, making the 640 px model the practical choice. Performance drops most sharply under occlusion, heavy motion blur, severe noise, and aggressive downscaling; additionally, a zero-shot vest-only evaluation on a separate dataset lowered AP50 from 0.861 to 0.618. Two caveats apply here: the worker-to-PPE matching relies on a geometric heuristic that has not yet been validated against ground-truth labels, and potential video-frame overlap across data splits has not been audited. All metrics reported throughout this document reflect single-run results taken directly from the project notebooks.
+
+\vspace{1cm}
+\section*{Keywords:}
+Anomaly detection, PaDiM, MVTec AD, Mahalanobis distance, PPE detection, helmet and safety vest, YOLOv8, compliance verification, person-to-PPE association, robustness evaluation, cross-dataset generalisation, Streamlit.
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+
+\newpage
+\pagenumbering{arabic} 
+\clearpage
+% ===== Begin Chapters.tex =====
+\chapter{INTRODUCTION}
+\section{Introduction}
+Quality inspection on the factory floor and safety monitoring at work sites are two of the most critical responsibilities in industrial operations. Relying solely on manual inspection is slow and prone to human inconsistency, which has driven the adoption of computer-vision systems for both spotting manufacturing defects and verifying personal protective equipment (PPE) such as helmets and safety vests.
+
+This project brings together two independent yet complementary studies in AI-driven industrial automation and quality intelligence. Study A explores deep learning-based anomaly detection for industrial defects, alongside how well it holds up under shifting imaging conditions. Study B focuses on detecting PPE in industrial settings, aiming to build a dependable compliance verification pipeline across varied work environments. Conceptually, the broader framework pairs two camera-based agents---an Industrial Defect Detection Agent (Study A) and a Worker Safety Monitoring Agent (Study B)---feeding into a shared Agentic Reasoning and Decision-Making System, while keeping human supervisors in full control of any high-stakes safety decisions.
+
+This report documents both studies in detail. Study A establishes a baseline on a single MVTec AD category (\textit{bottle}), while Study B covers PPE detection and worker-level compliance verification. Every quantitative figure reported here comes from a single experimental run in the project notebooks; any claim not directly supported by a measurement is explicitly noted as a hypothesis or left marked as unverified.
+
+\section{Problem Statement}
+\textbf{Study A.} Given an image of a manufactured part, the system needs to determine whether the item is defective (image-level classification) and, where possible, pinpoint the exact region of the flaw (pixel-level localisation). Because real-world defects are rare and unpredictable, the model is trained exclusively on defect-free (normal) samples and must flag any deviation from that learned baseline. This task is complicated by the wide variety of possible defects, shifts in lighting, blur, noise, and resolution during inspection, and the practical requirement to keep false alarms on normal parts to a minimum.
+
+\textbf{Study B.} Given an image or video frame from a construction or industrial site, the system must (i) detect helmets and safety vests, (ii) determine for each visible worker whether the gear is actually being \emph{worn}, and (iii) output a compliance status for the scene. Simply spotting equipment in the frame is not enough---a helmet carried in someone's hand or a vest left on the ground does not make a worker compliant. In practice, this is challenging due to small or partially occluded gear, changing lighting and camera angles, image degradation such as blur and noise, and visual differences across sites and datasets.
+
+\section{Motivations and Objectives}
+Automated, reliable defect and PPE checks can meaningfully assist quality and safety teams who cannot monitor every production line or camera feed around the clock. Because anomaly-detection models and one-stage or two-stage PPE detectors are already well established in the literature, this project focuses first on reproducing solid baselines and then running a controlled evaluation of their robustness, generalisation, and reliability.
+
+The objectives for Study A, along with how far each was carried out, are outlined below:
+\begin{itemize}
+    \item To review prior literature on industrial anomaly detection (Chapter 2).
+    \item To prepare a public dataset under a reproducible protocol, using the official MVTec AD \textit{bottle} split (Chapter 3).
+    \item To build a baseline anomaly detector. A PaDiM-style baseline was implemented, whereas PatchCore and EfficientAD---though discussed in the literature survey---were not implemented.
+    \item To measure image-level accuracy, pixel-level localisation, and inference latency (Chapter 4).
+    \item To test robustness against changing imaging conditions by applying four synthetic perturbations at one severity level each (Chapter 4).
+    \item To assess generalisation across object categories and external datasets (all MVTec AD categories and VisA). This was \emph{not} carried out, as only the \textit{bottle} category was available for evaluation.
+\end{itemize}
+
+The objectives set out in the proposal for Study B, and the extent to which they were met, are as follows:
+\begin{itemize}
+    \item To survey existing PPE detection research and pinpoint open gaps (Chapter 2).
+    \item To prepare a public dataset with a reproducible training, validation, and testing workflow (Chapter 3).
+    \item To implement a baseline PPE detector. We built a YOLOv8s baseline, while the Faster R-CNN and SSD baselines mentioned in the proposal were not implemented (Chapters 3 and 5).
+    \item To examine cross-dataset generalisation, resilience to image degradation, and person-to-PPE association for compliance checks (Chapter 4).
+    \item To evaluate models using task-specific accuracy metrics alongside latency, throughput, and model size (Chapter 4).
+    \item To choose the most suitable approach based on measured performance and deployment trade-offs, and clearly document its limitations (Chapters 4 and 5).
+\end{itemize}
+
+\section{Scope and Significance of the Work}
+\textbf{Study A} is scoped specifically to the \textit{bottle} category of the official MVTec AD dataset, using a single approach (PaDiM-style patch distribution modelling on a ResNet-18 backbone) tested under four perturbation types at one severity level each. It does not extend to the remaining 14 MVTec AD categories, the VisA dataset, or competing algorithms, nor does it deliver a deployed application or a calibrated operating threshold. As such, it serves as a baseline and robustness check rather than a full benchmark.
+
+\textbf{Study B} aligns with the proposal's PPE detection goals with a few noted adjustments: it uses the Kaggle \textit{Safety Helmet and Vest} dataset (\texttt{maryamborzoo}) rather than the CHV or SHWD datasets originally proposed; training was limited to YOLO architectures (a YOLOv8s baseline and a higher-resolution variant), omitting Faster R-CNN and SSD; and the dataset annotates only helmets and vests, with no separate person, no-helmet, or no-vest classes.
+
+The main contributions of this work include: (a) a transparent, training-free anomaly-detection baseline complete with image-level, pixel-level, latency, and robustness measurements (Study A); (b) a documented, leakage-aware dataset preparation and splitting pipeline; (c) a model selection rule locked in before touching the test set; (d) a robustness analysis under synthetic image degradations; (e) a zero-shot cross-dataset evaluation for the vest class; and (f) a functional inference module and Streamlit interface that translates raw detections into worker-level compliance statuses (Study B). Both studies remain research prototypes and are not intended for live quality control or safety enforcement.
+
+\section{Organisation of the Report}
+The remainder of this report is structured as follows. Chapter 1 introduces the problem, motivation, and scope. Chapter 2 reviews the literature referenced in the proposal and highlights the research gaps. Chapter 3 details the datasets, system architecture, methodology, software tools, and evaluation metrics for both studies. Chapter 4 walks through the experimental setup, hyperparameters, implementation details, and results analysis. Chapter 5 wraps up with a summary of findings, key limitations, and directions for future work. Finally, the appendices provide the contribution summary, project directory layout, and an overview of the core files.
+
+\chapter{REVIEW OF LITERATURE}
+\section{Literature Survey}
+\textbf{Industrial anomaly detection.} Existing approaches to visual defect inspection generally fall into statistical feature modelling (such as PaDiM [2]), memory-bank methods (such as PatchCore [3]), and teacher--student architectures like EfficientAD [4]. PaDiM [2] pulls patch embeddings from a pretrained convolutional network, fits a multivariate Gaussian to the normal features at each spatial patch location, and scores test patches using their Mahalanobis distance from that normal distribution---requiring only defect-free images for training. Public benchmarks like MVTec AD [1] supply normal training images alongside defective test samples and pixel-level ground-truth masks, with VisA [7] serving as another widely used benchmark. Study A builds a PaDiM-style baseline on MVTec AD [1]; PatchCore [3], EfficientAD [4], and VisA [7] are referenced here as related work and future candidates rather than evaluated systems.
+
+\textbf{PPE detection.} Prior work on PPE detection has explored both two-stage and one-stage object detectors, notably Faster R-CNN and the YOLO family. Wang et al.\ [5] introduced the CHV dataset and benchmarked several YOLO architectures on real construction-site imagery, while Azizi et al.\ [6] compared machine-learning techniques for timely and reliable PPE detection in similar environments. No specific numerical results from these papers are reproduced in this report.
+
+The literature review in this chapter is intentionally limited to the references established in the project proposal.
+
+\section{Research Gaps and Problem Identification}
+Because defect and PPE detectors have already been extensively studied and compared, this project does not propose a brand-new algorithm. Instead, the proposal highlights several practical dimensions worth examining under controlled conditions, subject to validation against a broader literature review.
+
+\textbf{Study A (anomaly detection):}
+\begin{itemize}
+    \item how well a normal-only anomaly detector holds up under changes in brightness, blur, noise, and resolution;
+    \item generalisation across different object categories and datasets (left unexamined here since only one category was available);
+    \item computational cost (inference latency) evaluated alongside detection accuracy.
+\end{itemize}
+
+\textbf{Study B (PPE detection):}
+\begin{itemize}
+    \item how well PPE detectors transfer across different datasets and site environments when class labels align;
+    \item resilience to small or partially occluded gear, lighting and viewpoint shifts, and image degradation;
+    \item dependable person-to-equipment association to tell the difference between gear merely visible in the scene and gear actually worn by a worker;
+    \item reproducible, leakage-aware evaluation splits separated at the image or video-source level wherever possible;
+    \item computational footprint (latency, throughput, and model size) considered alongside detection performance.
+\end{itemize}
+Study A investigates the first and third points on a single object category using the official split and synthetic perturbations. Study B tackles its points using a primary dataset for training and testing, a second dataset for zero-shot evaluation, synthetic degradations for robustness testing, and a geometric heuristic for worker-to-PPE matching.
+
+
+\chapter{MATERIALS AND METHODS}
+\section{Dataset Description}
+\subsection{Study A: MVTec AD \textit{bottle}}
+Study A draws exclusively on the \textit{bottle} category of the official MVTec AD dataset [1], provided as the archive \texttt{bottle.zip}. Once extracted, the project notebook verified the directory structure and recorded the sample counts shown in Table~\ref{tab:auditA}. We kept the official data split intact: the model is fitted solely on normal training images, while the test set pairs both normal and defective images with pixel-level ground-truth masks for every defective sample.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study A: dataset summary (MVTec AD \textit{bottle}, as logged by the notebook)}\label{tab:auditA}
+\begin{tabular}{|p{4.5cm}|p{10cm}|}
+\hline
+\textbf{Property} & \textbf{Finding} \\
+\hline
+Normal training images & 209 (\texttt{train/good}) \\
+\hline
+Test images & 83 (official test split) \\
+\hline
+Test sub-folders & \texttt{broken\_large}, \texttt{broken\_small}, \texttt{contamination}, \texttt{good} \\
+\hline
+Ground-truth masks & present for defective test images (\texttt{ground\_truth}) \\
+\hline
+Preprocessing & resize to 224$\times$224 (bilinear for images, nearest-neighbour for masks); ImageNet mean and standard deviation normalisation \\
+\hline
+Validation split & none; the official split has none and none was created \\
+\hline
+\end{tabular}
+\end{table}
+
+The project notebook does not log individual image counts for each test sub-folder. Per the official MVTec AD documentation, the \textit{bottle} test split comprises 20 normal and 63 defective images; while our reported image-level AUROC (Section~\ref{sec:resA}) aligns with this split, those exact sub-folder counts were not independently verified by our code. Ground-truth masks are binarised so that any positive pixel value marks a defect, whereas normal images are paired with an all-zero mask.
+
+\subsection{Study B: Safety Helmet and Vest}
+The primary dataset is the Kaggle dataset \texttt{maryamborzoo/safety-helmet-and-vest}, with YOLO text annotations and Roboflow-style file names (\texttt{name\_\allowbreak{}jpg.rf.hash.jpg}). A second dataset, \texttt{adilshamim8/safety-vests-detection-dataset} (CC BY 4.0 according to its README), was used only for the cross-dataset test. The audit of the primary dataset is summarised in Table~\ref{tab:audit}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Audit of the primary dataset (Study B)}\label{tab:audit}
+\begin{tabular}{|p{4cm}|p{10.5cm}|}
+\hline
+\textbf{Property} & \textbf{Finding} \\
+\hline
+Images & 1,754 (0 unreadable) \\
+\hline
+Label files & 1,755 (excluding classes and readme files); 1,753 images paired \\
+\hline
+Images without a label file & 1 (excluded) \\
+\hline
+Orphan label files & 2 \\
+\hline
+Empty label files & 355 (20.2 percent): treated as background images and kept as negatives \\
+\hline
+Annotation format & YOLO txt; all 5,406 boxes valid; 47 slightly overshooting boxes clipped to the image \\
+\hline
+Classes & 0 = helmet (3,744 boxes), 1 = vest (1,662 boxes). \texttt{classes.txt} contains only digits; the names were inferred from sample images and box sizes \\
+\hline
+Image sizes & width 175--4000, height 140--4032; most common 640$\times$640 (997 images) and 1280$\times$720 (148 images) \\
+\hline
+Exact duplicates & 0 \\
+\hline
+Near-duplicate pairs (256-bit dHash) & 9 at Hamming distance $\leq$ 4, 15 at $\leq$ 8, 25 at $\leq$ 12, 39 at $\leq$ 16, 68 at $\leq$ 24 \\
+\hline
+Official splits & none provided \\
+\hline
+\end{tabular}
+\end{table}
+
+Looking at object scale across bounding boxes, helmets are predominantly small targets: 65.5 percent cover less than 1 percent of the image area, while 28.6 percent are medium and only 5.9 percent are large. Safety vests occupy noticeably more space, with 22.1 percent classified as small, 38.9 percent as medium, and 38.9 percent as large. This gap is also clear in the median bounding-box area---just 0.53 percent of the image for helmets compared to 3.17 percent for vests---and helmet annotations outnumber vests at a ratio of roughly 2.25 to 1.
+
+\textbf{Data preparation and leakage prevention.} To leave the raw dataset untouched, a processed copy was written to a separate directory alongside a manifest mapping each original filename to its processed counterpart. All annotations were standardised into 5-field YOLO format; 47 bounding boxes that extended beyond the image boundaries were clipped to fit, and no label lines were dropped. To stop duplicate or near-duplicate images from leaking across splits, samples were clustered into leakage groups using three checks: (i) exact MD5 hashes, (ii) 256-bit perceptual hashes computed on both each image and its horizontal flip (linking pairs whose minimum Hamming distance was $\leq$ 12), and (iii) shared Roboflow source names (linked only when the pair also showed at least loose visual similarity, with a Hamming distance $\leq$ 64). This produced 1,734 groups in total, of which 1,718 are singletons, with the largest group containing 6 images.
+
+Since the dataset does not provide an official split, StratifiedGroupKFold (seed 42) was used to hold out the test set first (1 of 7 folds) and then partition the validation set from the remaining data (1 of 6 folds), stratified by the classes present in each image (Table~\ref{tab:split}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Dataset split (Study B)}\label{tab:split}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Split} & \textbf{Images} & \textbf{Background images} & \textbf{Helmet boxes} & \textbf{Vest boxes} \\
+\hline
+Train & 1,257 & 258 & 2,750 & 1,166 \\
+\hline
+Validation & 249 & 48 & 489 & 273 \\
+\hline
+Test & 247 & 49 & 505 & 223 \\
+\hline
+\end{tabular}
+\end{table}
+
+Automated verification confirmed that no leakage group or identical image crosses split boundaries, every image pairs with exactly one label file, all annotation values are valid, and every class is represented in each split. When checked at looser similarity thresholds, only a handful of residual near-duplicate pairs appeared across splits: 1 at Hamming distance $\leq$ 16, 3 at $\leq$ 20, and 4 at $\leq$ 24. \emph{Known gap (unverified):} filenames such as \texttt{IMG\_\allowbreak{}0871\_\allowbreak{}MOV-39} indicate that some images are frames extracted from video clips. Because grouping was carried out at the frame level rather than by source video, neighbouring frames from the same clip may sit in different splits, which could make the reported test scores somewhat optimistic. This video-level audit has not yet been performed.
+
+\section{System Architecture}
+Figure~\ref{fig:arch} illustrates the overall architecture proposed for the framework. Cameras monitor the industrial environment and feed two specialised agents: the Industrial Defect Detection Agent (Study A) and the Worker Safety Monitoring Agent (Study B). Both agents pass their outputs to a central Agentic Reasoning and Decision-Making System, which observes incoming data, identifies issues, reasons over the context, decides on the appropriate response, executes permitted actions (such as alerts, inspection reports, and notifications), and tracks whether the issue has been resolved. The entire proposed architecture relies strictly on camera-based monitoring, with no IoT hardware or additional physical sensors required.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Fig_architecture.png}
+\caption{Proposed system architecture of the AI-based industrial automation and quality intelligence system}\label{fig:arch}
+\end{figure}
+
+This report focuses on implementing and evaluating the two perception agents, while quantitative evaluation of the central reasoning layer remains outside its scope.
+
+\textbf{Industrial Defect Detection Agent (Study A).} As built in the project notebook, the pipeline runs through three main stages:
+\begin{enumerate}
+    \item \textbf{Feature extractor:} A frozen, ImageNet-pretrained ResNet-18 extracts feature maps across three intermediate stages, which are concatenated and reduced to 100 channels.
+    \item \textbf{Normal model:} At every spatial location on the 28$\times$28 feature grid, the model estimates a mean vector and covariance matrix strictly from the normal training images.
+    \item \textbf{Scoring:} Measuring the Mahalanobis distance between each test feature and its position-wise Gaussian produces a spatial anomaly map; the overall image-level score is then taken as the average of the top 1 percent of values in that map.
+\end{enumerate}
+Study A was carried out purely as a notebook experiment; it was not packaged into a standalone inference module or user interface, nor was it connected to the central reasoning layer.
+
+\textbf{Worker Safety Monitoring Agent (Study B).} Implemented as a standalone inference module, this pipeline follows four stages:
+\begin{enumerate}
+    \item \textbf{PPE detector:} A fine-tuned YOLOv8s model locates helmets and safety vests in the frame.
+    \item \textbf{Person detector:} Since the training dataset lacks a person class, a COCO-pretrained YOLOv8n supplies worker bounding boxes at a confidence threshold of 0.35.
+    \item \textbf{Association:} A geometric heuristic matches each detected helmet and vest to a specific person bounding box (Section~\ref{sec:assoc}).
+    \item \textbf{Decision and drawing:} Each worker is assigned a status (compliant, violation, or unverifiable), and the module returns both the annotated frame and a structured summary; when no workers appear in the scene, it reports ``no person detected''.
+\end{enumerate}
+The module handles still images, webcam snapshots, and video frames, and is served through an interactive Streamlit interface.
+
+\section{Methodology}
+\subsection{Study A: PaDiM-style anomaly detection}
+\textbf{Feature extraction.} We use the torchvision ResNet-18 backbone loaded with its default ImageNet-pretrained weights, kept frozen in evaluation mode throughout. Feature maps from \texttt{layer1}, \texttt{layer2}, and \texttt{layer3} (having 64, 128, and 256 channels, respectively) are bilinearly resized to match the spatial dimensions of \texttt{layer2} (28$\times$28 for a 224$\times$224 input) and concatenated into a 448-channel tensor. Following the PaDiM approach, we retain 100 of these 448 channels, chosen once at random using seed 42, and apply that exact same subset across both training and testing. This yields final input features of shape $100 \times 28 \times 28$.
+
+\textbf{Normal model.} At each of the $28 \times 28 = 784$ spatial positions $(i,j)$, we calculate the sample mean $\mu_{ij}$ and covariance $\Sigma_{ij}$ of the 100-dimensional feature vectors across all $N = 209$ normal training images:
+\[
+\mu_{ij} = \frac{1}{N}\sum_{k=1}^{N} x_{ij}^{(k)}, \qquad
+\Sigma_{ij} = \frac{1}{N-1}\sum_{k=1}^{N}\bigl(x_{ij}^{(k)}-\mu_{ij}\bigr)\bigl(x_{ij}^{(k)}-\mu_{ij}\bigr)^{\top} + 0.01\,I .
+\]
+Adding $0.01\,I$ regularises the covariance matrix, which is then inverted using a pseudo-inverse. Because this approach involves no gradient-based optimisation, ``fitting'' the model is simply a single-pass statistical calculation.
+
+\textbf{Anomaly map and image score.} For a given test feature $x_{ij}$, the anomaly value is computed via the Mahalanobis distance:
+\[
+M(x_{ij}) = \sqrt{\bigl(x_{ij}-\mu_{ij}\bigr)^{\top}\Sigma_{ij}^{-1}\bigl(x_{ij}-\mu_{ij}\bigr)} .
+\]
+The resulting $28\times28$ map is bilinearly upsampled to 224$\times$224, and the overall image-level score is taken as the mean of the highest 1 percent of values in that map. Unlike some reference PaDiM implementations, no Gaussian smoothing is applied to the map in our notebook. All settings (100 channels, 0.01 regularisation, and top-1 percent scoring) were fixed beforehand without tuning on the test split or using a separate validation set.
+
+\textbf{Robustness protocol.} Four perturbations were applied exclusively to the test images---leaving ground-truth masks unchanged---at one fixed severity level each: scaling brightness down to 0.6 of the original; applying Gaussian blur with radius 2.0; adding Gaussian noise with a standard deviation of 18 (on a 0--255 scale, seeded per image); and reducing resolution by halving the image dimensions before resizing back with bilinear interpolation. The model was not refitted for these tests, and all perturbations were applied at the image's original resolution prior to resizing to 224$\times$224.
+
+\subsection{Study B: PPE detection and compliance}
+\textbf{Model and training.} Our baseline detector is a COCO-pretrained YOLOv8s (Ultralytics 8.4.236) configured with a 2-class head, containing 11,136,374 parameters and requiring 28.6 GFLOPs (11,126,358 parameters and 28.4 GFLOPs once fused). We chose it as a lightweight, mature single-stage detector rather than assuming newer architectures would automatically perform better; a comparative experiment with YOLO11s and YOLO26s was prepared but not run. A follow-up experiment isolated the effect of input resolution by raising it from 640 px to 960 px.
+
+\textbf{Model selection rule.} Before examining the test split, we locked in a clear selection rule: pick the model with the highest validation mAP50-95, or prefer the smaller input size if candidates fall within 0.01 of one another. The operating confidence threshold was likewise tuned on the validation set to maximise mean F1 across classes, keeping the test split strictly for final reporting.
+
+\label{sec:assoc}\textbf{Worker-to-PPE association.} A helmet is counted as worn when at least 50 percent of its bounding box lies inside a person box and its centre falls between $-15$ and $+35$ percent of the person's height measured from the top edge. A safety vest counts as worn if its centre sits between 10 and 80 percent down the person box. Any worker whose bounding box is shorter than 60 px, or whose top edge touches the image border, is marked as unverifiable. Missing PPE is inferred from the absence of a detection, resulting in four possible statuses: compliant, violation, unverifiable, and no person detected.
+
+\textbf{Robustness protocol.} Synthetic degradations---covering brightness, contrast, Gaussian noise, Gaussian blur, motion blur, downscaling, and occlusion---were applied to the 247 test images, which were saved as PNGs with their original labels unchanged. Occlusion was simulated using a single random grey rectangle covering the target fraction of the image; because this can hide an object entirely, part of the resulting drop is purely mechanical. A clean control set, also saved as PNG, served as the reference baseline.
+
+\textbf{Cross-dataset protocol.} The selected model was evaluated zero-shot on the test split of the second dataset, with no additional training or tuning. Only the vest class can be directly compared: the target's \emph{Safety Vest} label maps to our vest class, whereas \emph{NO-Safety Vest} (226 boxes) has no counterpart and was excluded, and helmets are not annotated in the target set. Since the two datasets partially overlap, near-duplicates of source images were filtered out of the target test split beforehand.
+
+\textbf{Error analysis.} Predictions were matched against ground truth at an IoU threshold of 0.5 and a confidence threshold of 0.203, with each error classified into one of five categories: missed object, background false positive, poor localisation, wrong class, or duplicate detection.
+
+\section{Tools, Technologies and Frameworks Used}\label{sec:tools}
+\textbf{Study A:}
+\begin{itemize}
+    \item \textbf{Language and libraries:} Python 3.13, PyTorch 2.14.1 (CPU build), torchvision (ResNet-18 weights), scikit-learn (AUROC), NumPy, pandas, Matplotlib, Pillow, and tqdm; exact version numbers other than PyTorch were not logged.
+    \item \textbf{Platform and hardware:} Google Colab running on a CPU runtime (the notebook logs the device as ``cpu'', without recording the specific processor model), with the dataset mounted from Google Drive.
+    \item \textbf{Reproducibility:} Seed 42 was fixed across Python, NumPy, and PyTorch, as well as for random channel selection and noise generation; consolidated outputs were saved to \texttt{final\_results.csv} and \texttt{experiment\_summary.txt}.
+\end{itemize}
+\textbf{Study B:}
+\begin{itemize}
+    \item \textbf{Language and libraries:} Python 3.13.16, PyTorch 2.11.0 (CUDA 13.0), torchvision 0.26.0, OpenCV 4.14.0, NumPy 2.1.3, pandas 2.3.3, and scikit-learn 1.6.1.
+    \item \textbf{Detection framework:} Ultralytics 8.4.236 (YOLOv8s for PPE detection and a COCO-pretrained YOLOv8n for person detection), with Albumentations data augmentations applied via Ultralytics.
+    \item \textbf{Platform and hardware:} Kaggle notebook equipped with Tesla T4 GPUs (two available, one utilised, 14,912 MiB) on driver 580.178.04, with CPU timing measured on a 4-core Xeon processor at 2.0 GHz.
+    \item \textbf{Deployment:} A Streamlit web application supporting image uploads, webcam snapshots, and video files, structured for GitHub and Streamlit Community Cloud.
+    \item \textbf{Reproducibility:} Seed 42 was enforced throughout in deterministic mode, with all configuration and metric files archived.
+\end{itemize}
+Note that the Ultralytics library is distributed under the AGPL-3.0 licence. Because the two studies ran on different hardware and software environments, their inference latencies are not directly comparable.
+
+\section{Performance Metrics}
+\textbf{Study A.} Image-level \textbf{AUROC} measures the area under the receiver operating characteristic curve when using the image score to separate defective (positive) samples from normal ones. Intuitively, it reflects the probability that a randomly selected defective image receives a higher score than a randomly selected normal image, and it has the advantage of being independent of any fixed decision threshold. Pixel-level \textbf{AUROC} is calculated in the same way across all pixels pooled from every test image, pairing the anomaly map values with the ground-truth masks. Because background regions make up the vast majority of each image, pixel-level AUROC is naturally dominated by normal pixels. Computational efficiency is measured as the average time per image required to generate the anomaly maps---covering feature extraction, Mahalanobis distance calculation, and upsampling at a batch size of 16, while excluding image loading and final image-score aggregation.
+
+\textbf{Study B.} Predicted detections are matched against ground-truth bounding boxes using intersection over union,
+\[
+\mathrm{IoU} = \frac{|B_p \cap B_g|}{|B_p \cup B_g|},
+\]
+where $B_p$ denotes the predicted box and $B_g$ denotes the ground-truth box. Given true positives (TP), false positives (FP), and false negatives (FN), we compute
+\[
+\mathrm{Precision} = \frac{TP}{TP+FP}, \qquad \mathrm{Recall} = \frac{TP}{TP+FN}, \qquad F1 = \frac{2\,\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}}.
+\]
+For each class, average precision (AP) corresponds to the area under its precision--recall curve, and mean average precision (mAP) averages this value across all classes. Specifically, \textbf{mAP50} evaluates detections at an IoU threshold of 0.5, while \textbf{mAP50-95} averages performance across IoU thresholds ranging from 0.5 to 0.95. Runtime efficiency is reported via mean per-image latency (alongside standard deviation and the 95th percentile), throughput in frames per second (FPS), and model size in MB. For the robustness experiments, we report the percentage of clean test mAP50-95 retained under each synthetic perturbation.
+
+
+\chapter{EXPERIMENTATION AND RESULTS}
+\section{Experimental Setup}
+\textbf{Study A.} All experiments were carried out in a single Google Colab session running on a CPU runtime, using the software environment detailed in Section~\ref{sec:tools}. We kept the official MVTec AD \textit{bottle} split unchanged with the random seed locked to 42. The model was fitted once on the 209 normal training images and evaluated on the 83 test images (labelled experiment E1), after which the four synthetic perturbations were applied to those same test images (experiment E4). The notebook retains the E1 and E4 labels from the original project plan, while the planned cross-category and cross-dataset runs were not carried out. No hyperparameter tuning was performed.
+
+\textbf{Study B.} Every experiment ran within a single Kaggle notebook session on one Tesla T4 GPU under the environment outlined in Section~\ref{sec:tools}. Data splits, random seed (42), and evaluation rules were all fixed ahead of training. We trained two models in total: a 640 px baseline (batch size 16, taking 30.4 minutes) and a higher-resolution variant at 960 px (batch size 8, taking 64.3 minutes). Input resolution was the sole intentional change; the batch size was halved strictly to stay within GPU memory limits, with Ultralytics maintaining an effective nominal batch size of 64 via gradient accumulation. Model selection relied exclusively on validation metrics, and the test split was evaluated only once after the final model had been chosen.
+
+\section{Parameter Settings}
+The configuration parameters for Study A are summarised in Table~\ref{tab:paramsA}, and the training settings for Study B are listed in Table~\ref{tab:params}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study A: model and evaluation settings}\label{tab:paramsA}
+\begin{tabular}{|p{4.5cm}|p{10cm}|}
+\hline
+\textbf{Setting} & \textbf{Value} \\
+\hline
+Backbone & ResNet-18, torchvision default (ImageNet) weights, frozen, evaluation mode \\
+\hline
+Feature layers & \texttt{layer1}, \texttt{layer2}, \texttt{layer3}, resized to 28$\times$28 and concatenated (448 channels) \\
+\hline
+Selected channels & 100 of 448, random subset with seed 42 \\
+\hline
+Input size & 224$\times$224 \\
+\hline
+Normal model & per-position Gaussian (mean and covariance) over 209 normal images \\
+\hline
+Covariance regularisation & $0.01\,I$, pseudo-inverse \\
+\hline
+Anomaly score & Mahalanobis distance; image score = mean of top 1 percent of map values \\
+\hline
+Batch size, workers & 16, 2 \\
+\hline
+Seed & 42 \\
+\hline
+Perturbations (test only) & brightness $\times$0.6; Gaussian blur radius 2.0; Gaussian noise $\sigma$ = 18; resolution $\times$0.5 and back \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: training configuration}\label{tab:params}
+\begin{tabular}{|p{4.5cm}|p{10cm}|}
+\hline
+\textbf{Setting} & \textbf{Value} \\
+\hline
+Model & YOLOv8s, COCO-pretrained, 2-class head \\
+\hline
+Epochs & 100 (early-stopping patience 25; all 100 epochs completed) \\
+\hline
+Seed and determinism & seed 42, deterministic mode \\
+\hline
+Precision & mixed precision (check passed) \\
+\hline
+Learning-rate schedule & cosine \\
+\hline
+Optimiser & auto-selected AdamW (lr 0.001667, momentum 0.9, weight decay 0.0005) \\
+\hline
+Mosaic & close\_\allowbreak{}mosaic 10 \\
+\hline
+Augmentation & Ultralytics defaults plus Albumentations Blur, MedianBlur, ToGray and CLAHE at p = 0.01 (as logged) \\
+\hline
+Data-loader workers & 4 \\
+\hline
+Input size and batch & 640 px, batch 16 (baseline); 960 px, batch 8 (improvement run) \\
+\hline
+Operating threshold & confidence 0.203 (maximises the mean F1 over classes on validation), NMS IoU 0.6 \\
+\hline
+Person detector & COCO YOLOv8n, confidence 0.35 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Implementation Details}
+\textbf{Study A.} The notebook follows a straightforward sequence of stages: installation and runtime checks; mounting Google Drive and extracting \texttt{bottle.zip}; dataset classes and preprocessing; building the ResNet-18 feature extractor; fitting the position-wise Gaussians; defining the prediction and evaluation functions; running the baseline evaluation (E1); visualising anomaly heatmaps; running the robustness tests (E4); and finishing with a consolidation cell that outputs a summary table, two bar charts, \texttt{final\_results.csv}, \texttt{experiment\_summary.txt}, and a ZIP archive. To calculate the Gaussian statistics, the extracted features for all 209 training images are kept in memory at once. Based on array shapes alone (rather than direct profiling), the stored inverse covariance matrices take up about 31 MB ($784 \times 100 \times 100$ values in 32-bit floating point). Fitting time was not logged, and Study A does not include a standalone inference module, user interface, or saved model checkpoint.
+
+\textbf{Study B.} {\sloppy The inference module \texttt{ppe\_\allowbreak{}inference.py} provides \texttt{predict\_\allowbreak{}frame(frame\_\allowbreak{}bgr)}, which accepts an OpenCV BGR array and returns an annotated RGB image along with a summary dictionary. Models are loaded once and reused across calls, supporting still images, webcam frames, and video frames. The exported bundle packages the chosen PPE weights (\texttt{ppe\_\allowbreak{}best.pt}, YOLOv8s at 640 px, 22.5 MB), the person detector (\texttt{person\_\allowbreak{}detector.pt}, COCO YOLOv8n, 6.5 MB), \texttt{config.json} (containing the class map and thresholds), and \texttt{ppe\_\allowbreak{}inference.py}. We verified this export by running the module inside a clean Python process. Although an ONNX model was also exported, it was neither reloaded nor verified.
+
+The Streamlit interface (\texttt{streamlit\_\allowbreak{}app.py}) supports three input modes (image upload, webcam snapshot, and video file), includes a slider to adjust PPE confidence, and lets users toggle the person detector for compliance checks. Steps for deploying the app via GitHub and Streamlit Community Cloud (CPU only) have been documented, though this report does not claim the app is actively deployed. The full repository structure is listed in Appendix~A.}
+
+\section{Results and Outputs}
+\subsection{Study A: baseline results on MVTec AD \textit{bottle}}\label{sec:resA}
+Table~\ref{tab:baseA} presents the results of experiment E1 across the 83 official test images.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study A: PaDiM-style baseline on the MVTec AD \textit{bottle} test split (E1)}\label{tab:baseA}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Dataset/category} & \textbf{Image AUROC} & \textbf{Pixel AUROC} & \textbf{Latency (ms/image)} & \textbf{Test images} \\
+\hline
+MVTec AD / bottle & 0.9976 & 0.9821 & 118.72 & 83 \\
+\hline
+\end{tabular}
+\end{table}
+
+That latency translates to roughly 8.4 images per second on the Colab CPU. Assuming the documented 20 normal and 63 defective test images (see Section~3.1), an image-level AUROC of 0.9976 implies about three misordered normal--defective pairs out of 1,260; note that this figure is derived from those counts rather than logged directly by the notebook. Because no fixed decision threshold was chosen, precision, recall, F1 score, and false-alarm rate are not reported.
+
+\subsection{Study A: robustness to imaging conditions}
+Table~\ref{tab:robustA} summarises the results from experiment E4. Here, ``Retained'' is the perturbed AUROC divided by the clean baseline (0.9976 at the image level and 0.9821 at the pixel level).
+
+% \begin{table}[H]
+% \centering
+% \small
+% \caption{Study A: robustness of the PaDiM-style model (one level per perturbation)}\label{tab:robustA}
+% \begin{tabular}{|l|c|c|c|c|c|}
+% \hline
+% \textbf{Condition} & \textbf{Image AUROC} & \textbf{Retained (\%)} & \textbf{Pixel AUROC} & \textbf{Retained (\%)} & \textbf{ms/image} \\
+% \hline
+% Clean (E1) & 0.9976 & 100.0 & 0.9821 & 100.0 & 118.72 \\
+% \hline
+% Brightness $\times$0.6 & 0.9833 & 98.6 & 0.9569 & 97.4 & 86.66 \\
+% \hline
+% Gaussian blur, radius 2 & 0.9968 & 99.9 & 0.9823 & 100.0 & 126.18 \\
+% \hline
+% Gaussian noise, $\sigma$ = 18 & 0.9968 & 99.9 & 0.9789 & 99.7 & 156.05 \\
+% \hline
+% Resolution $\times$0.5 & 0.9976 & 100.0 & 0.9823 & 100.0 & 132.36 \\
+% \hline
+% \end{tabular}
+% \end{table}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Study A: robustness of the PaDiM-style model (one level per perturbation)}\label{tab:robustA}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Condition} &
+\shortstack{\textbf{Image} \\ \textbf{AUROC}} &
+\shortstack{\textbf{Retained} \\ \textbf{(\%)}} &
+\shortstack{\textbf{Pixel} \\ \textbf{AUROC}} &
+\shortstack{\textbf{Retained} \\ \textbf{(\%)}} &
+\shortstack{\textbf{ms/} \\ \textbf{image}} \\
+\hline
+Clean (E1) & 0.9976 & 100.0 & 0.9821 & 100.0 & 118.72 \\
+\hline
+Brightness $\times$0.6 & 0.9833 & 98.6 & 0.9569 & 97.4 & 86.66 \\
+\hline
+Gaussian blur, radius 2 & 0.9968 & 99.9 & 0.9823 & 100.0 & 126.18 \\
+\hline
+Gaussian noise, $\sigma = 18$ & 0.9968 & 99.9 & 0.9789 & 99.7 & 156.05 \\
+\hline
+Resolution $\times$0.5 & 0.9976 & 100.0 & 0.9823 & 100.0 & 132.36 \\
+\hline
+\end{tabular}
+\end{table}
+
+The timing differences across rows (ranging from 86.7 to 156.0 ms) are not caused by the perturbations themselves, since none of those transforms change the actual computational workload. Instead, they reflect ordinary run-to-run variance within a single CPU session, so the latency column should not be interpreted as a perturbation effect.
+
+\subsection{Study A: qualitative anomaly heatmaps}
+Figure~\ref{fig:heatA} displays the original input, ground-truth mask, and predicted anomaly heatmap for the first three normal and first three anomalous test samples in sorted file order. Because of this ordering, all three defective samples come from the \texttt{broken\_large} folder, meaning other defect types are not represented in the figure. These examples serve strictly as qualitative observations rather than quantitative measurements.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.78\textheight]{Fig_padim_heatmaps.png}
+\caption{Study A: input, ground-truth mask, and PaDiM anomaly heatmap for three normal (top) and three anomalous (bottom) bottle test images.}\label{fig:heatA}
+\end{figure}
+
+In the defective samples, the strongest heatmap responses align well with the broken rim highlighted in the ground-truth mask. However, the normal examples also show a few small, isolated warm spots near the rim, indicating that the anomaly maps are not completely clean even on defect-free bottles; because no decision threshold was set, we did not quantify how much these artefacts would affect false-alarm rates.
+
+\subsection{Study B: validation and model selection}
+Table~\ref{tab:val} compares the performance of both models on the validation split.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: validation results and model selection (Base = baseline, Impr. = improved; P = precision, R = recall)}\label{tab:val}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{mAP50} & \textbf{\makecell{mAP50\\-95}} & \textbf{P} & \textbf{R} & \textbf{\makecell{Helmet\\AP50-95}} & \textbf{\makecell{Vest\\AP50-95}} & \textbf{\makecell{Latency\\(ms)}} & \textbf{\makecell{Size\\(MB)}} \\
+\hline
+Base 640 px & 0.9057 & 0.7017 & 0.902 & 0.872 & 0.7390 & 0.6643 & 9.96 & 22.53 \\
+\hline
+Impr. 960 px & 0.9051 & 0.7030 & 0.914 & 0.857 & 0.7373 & 0.6686 & 22.21 & 22.55 \\
+\hline
+\end{tabular}
+\end{table}
+
+Validation mAP50-95 shifted by only +0.0013, well below the 0.01 threshold set by our selection rule. Consequently, we claim no meaningful gain and retain the 640 px model. Since both runs relied on a single random seed, run-to-run variance remains unmeasured, so this result should be treated as indicative only. Breaking down the baseline's validation performance by class, helmets reached an AP50 of 0.9468, an AP50-95 of 0.7390, a precision of 0.9497, and a recall of 0.9262, whereas vests achieved an AP50 of 0.8646, an AP50-95 of 0.6643, a precision of 0.8549, and a recall of 0.8168.
+
+\subsection{Study B: test results}
+The test set was evaluated once, after model selection (Table~\ref{tab:test}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: test results (247 images)}\label{tab:test}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Model} & \textbf{mAP50} & \textbf{mAP50-95} \\
+\hline
+Baseline 640 px (selected) & 0.9119 & 0.6904 \\
+\hline
+Improved 960 px & 0.9160 & 0.6897 \\
+\hline
+\end{tabular}
+\end{table}
+
+Evaluated under the standard mAP protocol (at a confidence threshold of 0.001), the selected model achieved an AP50 of 0.9625, an AP50-95 of 0.7356, a precision of 0.9408, and a recall of 0.9447 on helmets. For safety vests, it recorded an AP50 of 0.8614, an AP50-95 of 0.6452, a precision of 0.9231, and a recall of 0.7444, yielding an overall precision of 0.932 and recall of 0.845 across both classes. Performance at the chosen operating point (confidence 0.203, IoU 0.5) is summarised in Table~\ref{tab:op}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: test results at the operating point (confidence 0.203, IoU 0.5)}\label{tab:op}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Class} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\hline
+Helmet & 484 & 54 & 21 & 0.900 & 0.958 & 0.928 \\
+\hline
+Vest & 173 & 28 & 50 & 0.861 & 0.776 & 0.816 \\
+\hline
+\end{tabular}
+\end{table}
+
+On the validation split at this same threshold, helmets achieved an F1 of 0.936 and vests reached 0.846. Vest recall dropped from 0.868 on validation to 0.776 on the test set; given the modest sample size of 223 test vest boxes, this decline could reflect sampling variation, though no confidence intervals were computed to confirm it.
+
+\subsection{Study B: robustness to image degradation}
+Table~\ref{tab:robust} summarises the selected model's test performance across the synthetic perturbations, benchmarked against a clean control baseline of 0.9119 mAP50 and 0.6904 mAP50-95.
+
+\begin{longtable}{|l|c|c|c|c|}
+\caption{Study B: robustness of the selected model (test split)}\label{tab:robust}\\
+\hline
+\textbf{Perturbation} & \textbf{Level} & \textbf{mAP50} & \textbf{mAP50-95} & \textbf{Retained (\%)} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Perturbation} & \textbf{Level} & \textbf{mAP50} & \textbf{mAP50-95} & \textbf{Retained (\%)} \\
+\hline
+\endhead
+Brightness & $\times$0.4 & 0.9058 & 0.6851 & 99.2 \\
+\hline
+Brightness & $\times$0.7 & 0.9127 & 0.6926 & 100.3 \\
+\hline
+Brightness & $\times$1.4 & 0.9009 & 0.6617 & 95.8 \\
+\hline
+Brightness & $\times$1.8 & 0.8586 & 0.5936 & 86.0 \\
+\hline
+Contrast & $\times$0.4 & 0.8973 & 0.6790 & 98.4 \\
+\hline
+Contrast & $\times$0.7 & 0.9126 & 0.6907 & 100.0 \\
+\hline
+Contrast & $\times$1.5 & 0.8964 & 0.6668 & 96.6 \\
+\hline
+Contrast & $\times$2.0 & 0.8729 & 0.6303 & 91.3 \\
+\hline
+Gaussian noise & $\sigma$ = 5 & 0.9072 & 0.6854 & 99.3 \\
+\hline
+Gaussian noise & $\sigma$ = 15 & 0.8197 & 0.6030 & 87.3 \\
+\hline
+Gaussian noise & $\sigma$ = 30 & 0.5062 & 0.3515 & 50.9 \\
+\hline
+Gaussian blur & kernel 3 & 0.9079 & 0.6878 & 99.6 \\
+\hline
+Gaussian blur & kernel 7 & 0.8932 & 0.6620 & 95.9 \\
+\hline
+Gaussian blur & kernel 15 & 0.8251 & 0.5786 & 83.8 \\
+\hline
+Motion blur & length 5 & 0.8903 & 0.6474 & 93.8 \\
+\hline
+Motion blur & length 11 & 0.7771 & 0.5064 & 73.4 \\
+\hline
+Motion blur & length 21 & 0.4737 & 0.2467 & 35.7 \\
+\hline
+Downscale & $\times$0.5 & 0.8994 & 0.6773 & 98.1 \\
+\hline
+Downscale & $\times$0.25 & 0.8400 & 0.6046 & 87.6 \\
+\hline
+Downscale & $\times$0.125 & 0.6130 & 0.3857 & 55.9 \\
+\hline
+Occlusion & 10 percent & 0.7374 & 0.5191 & 75.2 \\
+\hline
+Occlusion & 20 percent & 0.5598 & 0.3748 & 54.3 \\
+\hline
+Occlusion & 30 percent & 0.4189 & 0.2661 & 38.5 \\
+\hline
+\end{longtable}
+
+\subsection{Study B: cross-dataset generalisation}
+After removing 89 of the 390 target test images that were near-duplicates of source images, 301 images with 544 vest boxes remained. The results for the vest class are given in Table~\ref{tab:cross}. On the target, precision was 0.801 and recall 0.594.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: zero-shot cross-dataset result (vest class)}\label{tab:cross}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Vest class} & \textbf{AP50} & \textbf{AP50-95} \\
+\hline
+Source test set (in-domain) & 0.861 & 0.645 \\
+\hline
+Target dataset (zero-shot) & 0.618 & 0.344 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Study B: error analysis}
+Table~\ref{tab:errors} summarises the matched predictions at IoU 0.5 and confidence 0.203. Random (seeded) galleries of each error type were saved so that failures are not cherry-picked.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: error analysis (both classes)}\label{tab:errors}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Event} & \textbf{Validation} & \textbf{Test} \\
+\hline
+True positives & 694 & 657 \\
+\hline
+Missed objects (FN) & 57 & 69 \\
+\hline
+Background false positives & 48 & 64 \\
+\hline
+Poor localisation (FP) & 18 & 11 \\
+\hline
+Wrong class (FP / FN) & 11 / 11 & 2 / 2 \\
+\hline
+Duplicate detections & 4 & 5 \\
+\hline
+\end{tabular}
+\end{table}
+
+Breaking down missed detections by object scale shows a clear contrast between the two classes. Most missed helmets are small targets (23 small versus 9 larger misses on validation, and 18 versus 3 on the test set). Missed vests, on the other hand, are spread more evenly across scales (14 small versus 22 larger on validation, and 22 versus 28 on test), suggesting that object size alone does not explain why vests are missed. Failures caused specifically by occlusion could not be isolated, as the dataset does not include occlusion labels.
+
+\subsection{Study B: computational efficiency}
+Table~\ref{tab:speed} summarises inference runtime. Measurements for the full pipeline cover the PPE detector, person detector, association logic, and bounding-box drawing, all timed in FP32 following warm-up with CUDA synchronisation enabled.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Study B: inference speed}\label{tab:speed}
+\begin{tabular}{|p{3.6cm}|p{3.6cm}|c|c|c|}
+\hline
+\textbf{Stage} & \textbf{Device} & \textbf{Mean ms (std)} & \textbf{p95 ms} & \textbf{FPS} \\
+\hline
+Detector end-to-end & Tesla T4 GPU & 15.17 (4.86) & 18.50 & 65.9 \\
+\hline
+Full \texttt{predict\_\allowbreak{}frame} pipeline & Tesla T4 GPU & 24.81 (5.44) & 29.18 & 40.3 \\
+\hline
+Detector end-to-end & CPU (4 cores, Xeon 2.0 GHz) & 146.93 (13.94) & 174.63 & 6.8 \\
+\hline
+Full \texttt{predict\_\allowbreak{}frame} pipeline & CPU (4 cores, Xeon 2.0 GHz) & 203.32 (17.14) & 230.91 & 4.9 \\
+\hline
+\end{tabular}
+\end{table}
+
+Note that the model-only forward-pass timings (16.57 ms on GPU and 246.72 ms on CPU) were recorded on an unfused network and therefore cannot be directly compared with the end-to-end pipeline rows. On disk, the PPE detector checkpoint occupies 22.53 MB and the person detector takes 6.55 MB. During validation, inference averaged 22.2 ms per image for the 960 px model compared to 10.0 ms for the 640 px model.
+
+\subsection{Study B: qualitative demonstration}
+We tested the Streamlit application locally on three stock photographs (Figures~\ref{fig:demo1}--\ref{fig:demo3}). These examples are purely qualitative observations rather than quantitative measurements; in the screenshots, the PPE confidence slider is set to 0.20, 0.70, and 0.50, respectively.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig_demo_workers.png}
+\caption{Streamlit output on a construction-site photograph (confidence 0.20): two workers are reported as compliant and three as violations}\label{fig:demo1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig_demo_mason.png}
+\caption{Streamlit output on a photograph of workers without helmet or vest (confidence 0.70): both persons are flagged as violations}\label{fig:demo2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig_demo_quarry.png}
+\caption{Streamlit output on a quarry photograph (confidence 0.50): three persons are flagged as violations and one distant person as unverifiable}\label{fig:demo3}
+\end{figure}
+
+\section{Result Analysis and Validation}
+\subsection*{Study A}
+\textbf{Baseline.} Even when fitted solely on 209 normal images---with no gradient-based training or hyperparameter tuning---the PaDiM-style model separated defective bottles from normal ones almost cleanly at the image level (AUROC 0.9976) and localised defects accurately at the pixel level (AUROC 0.9821). That said, the \textit{bottle} class is widely recognised as one of the more forgiving MVTec AD categories because every bottle is centred and consistently aligned. These figures should not be taken as representative of all industrial categories, especially since no other categories were evaluated. Moreover, because this run used a single random channel subset (seed 42) without confidence intervals, the sensitivity of the score to channel selection remains unknown.
+
+\textbf{Robustness.} Applying Gaussian blur (radius 2), Gaussian noise ($\sigma$ = 18), or resolution halving shifted image-level AUROC by at most 0.0008---roughly equivalent to swapping a single normal--defective pair under a 20 normal / 63 defective split---making those changes effectively indistinguishable from zero. Darkening the image to 0.6 brightness produced the largest drop ($-$0.0143 in image AUROC and $-$0.0252 in pixel AUROC), yet the model still retained 98.6 percent and 97.4 percent of its clean image and pixel performance, respectively. Two plausible explanations remain untested hypotheses: (i) the mild impact of blur, noise, and downscaling may partly stem from applying perturbations at native resolution (900$\times$900 according to MVTec AD documentation, though not logged directly) before resizing down to 224$\times$224, which naturally averages out fine-grained artefacts and may leave these settings too weak to truly stress the model; and (ii) the steeper drop under brightness reduction could be caused by fixed ImageNet normalisation pushing darkened feature activations away from the normal training distribution. Because each perturbation was evaluated at only a single severity level, no full degradation curve or breaking point can be established.
+
+\textbf{Efficiency.} Averaging roughly 119 ms per image on CPU in this Colab session, the model is practical for offline checks or low-throughput inspection lines, though not real-time on its own. Since the exact Colab CPU hardware was not logged, this timing cannot be directly compared with Study B.
+
+\textbf{Qualitative behaviour.} In Figure~\ref{fig:heatA}, the anomaly heatmaps align closely with the ground-truth masks on the broken-rim defects, yet the normal bottles still exhibit small, isolated warm spots. Because no operating threshold was established, any practical deployment would first need a threshold calibrated on held-out normal samples alongside a measured false-alarm rate.
+
+\subsection*{Study B}
+\textbf{Model selection.} Increasing the input resolution from 640 px to 960 px nudged validation mAP50-95 up by only +0.0013---well short of our pre-defined 0.01 margin---while more than doubling validation latency (from 9.96 ms to 22.21 ms) and doubling total training time (from 30.4 to 64.3 minutes). Following the selection rule, we chose the 640 px model. On the test set, the 960 px variant posted a slightly higher mAP50 (0.9160 versus 0.9119) but a slightly lower mAP50-95 (0.6897 versus 0.6904); given a single training seed, such small gaps cannot be separated from run-to-run noise. Why higher resolution failed to help remains an untested hypothesis.
+
+\textbf{Per-class behaviour.} Across the board, the detector performs noticeably better on helmets than on vests (test AP50 of 0.9625 versus 0.8614, and operating-point F1 of 0.928 versus 0.816). Helmets are predominantly small objects, and 18 of the 21 missed helmets on the test set at the operating point fall into the small-scale bracket. For vests, however, scale alone does not account for the misses; partially occluded garments and visual similarity to background clothing remain untested explanations.
+
+\textbf{Robustness.} Changes in brightness, contrast, and mild blur or noise typically reduced clean mAP50-95 by less than 5 percent. In contrast, heavy motion blur, strong noise, aggressive downscaling, and occlusion drove performance down by roughly 25 to 65 percent. Vest detection proved more fragile than helmet detection under severe degradation, dropping to an AP of 0.233 versus 0.470 at noise $\sigma$ = 30, and 0.169 versus 0.363 at 30 percent occlusion. Keep in mind that synthetic occlusion can cover an object completely, meaning part of that drop is purely mechanical and serves only as an approximation of real-world occlusion.
+
+\textbf{Cross-dataset generalisation.} Evaluated zero-shot on the second dataset, vest AP50 fell from 0.861 to 0.618, and AP50-95 dropped from 0.645 to 0.344. As an untested hypothesis, this decline likely reflects both domain shift (differing camera angles and image sources) and potential differences in annotation conventions, which this experiment cannot tease apart. It measures strictly zero-shot transfer rather than fine-tuning or domain adaptation.
+
+\textbf{Compliance decision.} Because the dataset includes no person bounding-box annotations, the geometric worker-to-PPE heuristic has not yet been quantitatively validated against ground truth; 125 person instances across 60 test images have been prepared for manual scoring, though that audit is still pending. Moreover, because violations are inferred from missing PPE detections, any missed detection directly triggers a false violation. In our qualitative Streamlit checks, workers wearing neither a helmet nor a vest were flagged accurately, but two recurring failure modes stood out: (1) compliant workers who were blurred or cropped near the frame edge were falsely marked as missing a vest, occasionally alongside nested or duplicate person boxes; and (2) small, distant workers were flagged as violations rather than unverifiable, since the minimum height filter is hardcoded to an absolute 60 px rather than scaled to the image dimensions.
+
+\subsection*{Evidence status}
+Table~\ref{tab:evidence} distinguishes the findings backed by direct measurement from points that remain hypotheses or unverified.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Evidence status}\label{tab:evidence}
+\begin{tabular}{|p{3.5cm}|p{11cm}|}
+\hline
+\textbf{Type} & \textbf{Content} \\
+\hline
+Measured & All numerical tables in Chapters 3 and 4 (single run, seed 42): Study A image- and pixel-level AUROC, latency, and robustness; Study B detection, robustness, cross-dataset, error-analysis, and inference-speed results \\
+\hline
+Literature-reported & None quoted in this report \\
+\hline
+Hypotheses & Study A: why blur, noise, and downscaling had minimal impact, and why darkening caused the largest drop. Study B: underlying reasons for the cross-dataset drop, missed vest detections, and why increasing resolution to 960 px did not improve accuracy \\
+\hline
+Unverified & Study A: performance on other MVTec AD categories or VisA; per-defect-type accuracy; sensitivity to the random channel subset; a calibrated operating threshold and false-alarm rate; the exact Colab CPU model; and the 20/63 normal--defective test split breakdown (taken from dataset documentation). Study B: potential video-frame leakage across splits; worker-to-PPE association accuracy; the exported ONNX model; cloud deployment status; and the licence of the primary dataset \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{CONCLUSION AND FUTURE SCOPES}
+\section{Summary of Findings}
+\textbf{Study A} fitted a PaDiM-style anomaly detector on the 209 normal training images from the official MVTec AD \textit{bottle} category using frozen, ImageNet-pretrained ResNet-18 features, and evaluated it across the 83 official test images. The model achieved an image-level AUROC of 0.9976 and a pixel-level AUROC of 0.9821, running at 118.7 ms per image on a CPU. Applying blur, noise, and resolution halving at one severity level each shifted image-level AUROC by no more than 0.0008, whereas scaling brightness down to 0.6 lowered image AUROC to 0.9833 (and pixel AUROC to 0.9569). These findings cover a single category from a single experimental run, with no operating threshold established.
+
+\textbf{Study B} developed a helmet and safety-vest detector on the Kaggle \textit{Safety Helmet and Vest} dataset using a leakage-aware split, selected the 640 px YOLOv8s model under a decision rule locked in prior to test evaluation, and packaged it into an inference module and Streamlit interface that maps detections to individual workers. On the 247 test images (single seed), the selected model reached a mAP50 of 0.9119 and a mAP50-95 of 0.6904, performing more strongly on helmets (AP50 0.9625) than on vests (AP50 0.8614). Raising input resolution to 960 px produced no measurable gain while roughly doubling latency. On a Tesla T4 GPU, the full pipeline runs at 40.3 FPS (65.9 FPS for the detector alone), dropping to 4.9 FPS end-to-end on a 4-core CPU. Detection accuracy degrades most severely under occlusion, strong motion blur, heavy noise, and aggressive downscaling, and a zero-shot vest evaluation on a second dataset lowered AP50 from 0.861 to 0.618.
+
+\section{Limitations of the Work}
+\textbf{Study A:}
+\begin{enumerate}
+    \item Evaluation was limited to the \textit{bottle} category---one of the more forgiving MVTec AD classes---leaving cross-category generalisation across the rest of MVTec AD and cross-dataset transfer to VisA untested.
+    \item Only the PaDiM-style approach was implemented; without PatchCore or EfficientAD baselines, no cross-method comparison can be made.
+    \item Results stem from a single run and a single random channel subset without confidence intervals. Because the test split is small (83 images), a single misordered image pair shifts image AUROC by roughly 0.0008.
+    \item Robustness checks used only one severity level per perturbation, applied prior to resizing to 224$\times$224. Because these mild degradations barely altered performance, the experiment does not reveal where the model eventually breaks down.
+    \item No operating threshold, precision, recall, or false-alarm rate was established, nor was performance broken down by individual defect type.
+    \item Anomaly maps were evaluated without Gaussian smoothing, which may deviate from standard reference implementations.
+    \item Latency was recorded on an unspecified Colab CPU in a single session; no standalone inference module, user interface, or saved checkpoint was created, and the model was not linked to the reasoning layer.
+\end{enumerate}
+\textbf{Study B:}
+\begin{enumerate}
+    \item All metrics come from a single random seed without confidence intervals, evaluated on a relatively small test split (247 images and 223 vest boxes).
+    \item Potential video-frame leakage remains unaudited because grouping was performed at the frame level rather than by source video.
+    \item Without ground-truth person annotations, the worker-to-PPE association heuristic has not been quantitatively scored. Furthermore, because violations are inferred from missing detections, missed PPE directly produces false violations.
+    \item Only YOLOv8s was trained; the Faster R-CNN, SSD, and broader architecture comparisons outlined in the proposal were not carried out.
+    \item Robustness was evaluated solely with synthetic degradations rather than genuinely degraded field footage, and the grey-box occlusion transform is only a rough stand-in for real occlusion.
+    \item Zero-shot cross-dataset evaluation applies only to the vest class and is confounded by differences in annotation conventions between datasets.
+    \item Class names had to be inferred, as \texttt{classes.txt} lists numeric indices only.
+    \item Speed benchmarks reflect Kaggle hardware alone; the exported ONNX file was not reloaded or verified, and cloud deployment is not claimed.
+    \item Licensing remains partly open: Ultralytics uses AGPL-3.0 and the second dataset specifies CC BY 4.0 in its README, whereas the licence of the primary dataset has not been confirmed.
+    \item The Streamlit demonstration was tested qualitatively on three stock photographs; the application is strictly a prototype and must not be relied upon for real-world safety decisions.
+\end{enumerate}
+
+\section{Scope for Future Enhancements}
+The directions listed below represent planned improvements rather than completed results.
+
+\textbf{Study A:}
+\begin{itemize}
+    \item Extend evaluation across all 15 MVTec AD categories---reporting per-category and overall mean image and pixel AUROC---and test cross-dataset generalisation on VisA.
+    \item Implement PatchCore and EfficientAD for direct comparison, and repeat runs across multiple random channel subsets to quantify variance.
+    \item Sweep multiple severity levels per perturbation, test degradations applied after resizing as well, and broaden lighting tests beyond simple darkening.
+    \item Calibrate a decision threshold on held-out normal data to report precision, recall, F1 score, false-alarm rate, and per-defect-type performance.
+    \item Package the detector as a reusable inference module and connect its outputs to the central reasoning layer.
+\end{itemize}
+
+\textbf{Study B:}
+\begin{itemize}
+    \item Group frames by source video, re-split, and retrain across multiple seeds to report reliable confidence intervals.
+    \item Annotate person boxes and worn-equipment states on a test subset to score association accuracy directly, while refining the heuristic to be border-aware and size-relative and adding non-maximum suppression for person boxes.
+    \item Train and benchmark YOLO11s, YOLO26s, Faster R-CNN, and SSD as originally proposed, and evaluate on CHV or SHWD with explicit class alignment.
+    \item Strengthen small-object detection through higher-resolution crops or tiling, and introduce robustness-oriented augmentations (motion blur, noise, and cutout), verifying each change on validation first.
+    \item Incorporate temporal tracking across video frames to stabilise compliance decisions, and integrate Study B alongside Study A into the full agentic reasoning layer.
+\end{itemize}
+
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{enumerate}[label={[{\arabic*}]}]
+    \item Bergmann, P., Fauser, M., Sattlegger, D., and Steger, C. (2019), `\textit{MVTec AD -- A comprehensive real-world dataset for unsupervised anomaly detection}', 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), IEEE, pp.\ 9584--9592.
+    \item Defard, T., Setkov, A., Loesch, A., and Audigier, R. (2021), `\textit{PaDiM: a patch distribution modeling framework for anomaly detection and localization}', International Conference on Pattern Recognition (ICPR), Springer, Cham, pp.\ 475--489.
+    \item Roth, K., Pemula, L., Zepeda, J., Sch\"olkopf, B., Brox, T., and Gehler, P. (2022), `\textit{Towards total recall in industrial anomaly detection}', 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), IEEE, pp.\ 14298--14308.
+    \item Batzner, K., Heckler, L., and K\"onig, R. (2024), `\textit{EfficientAD: Accurate visual anomaly detection at millisecond-level latencies}', 2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), IEEE, pp.\ 127--137.
+    \item Wang, Z., Wu, Y., Yang, L., Thirunavukarasu, A., Evison, C., and Zhao, Y. (2021), `\textit{Fast personal protective equipment detection for real construction sites using deep learning approaches}', Sensors, Vol.\ 21, Issue 10, Article 3478.
+    \item Azizi, R., Koskinopoulou, M., and Petillot, Y. (2024), `\textit{Comparison of machine learning approaches for robust and timely detection of PPE in construction sites}', Robotics, Vol.\ 13, Issue 2, Article 31.
+    \item Visual Anomaly (VisA) Dataset, available at: \url{https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar}.
+\end{enumerate}
+	
+% ===== End Chapters.tex =====
+\clearpage
+
+\appendix
+
+\renewcommand{\chaptername}{Appendix}
+\renewcommand{\thechapter}{\Alph{chapter}}
+
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\clearpage
+% ===== Begin Appendix.tex =====
+\chapter{Appendix}
+
+\section{Contribution Summary}
+
+\begin{table}[H]
+\centering
+\caption{Contribution Distribution}
+\begin{tabular}{|p{3.4cm}|p{6.6cm}|c|}
+\hline
+\textbf{Student Name} &
+\textbf{Major Responsibility} &
+\textbf{Contribution (\%)} \\
+\hline
+Priyanshu Pratik (Team Lead) & Led overall project coordination, built the Industrial Defect Detection Agent (Study A anomaly detection models), and integrated the defect detection module into the broader system & 25\% \\
+\hline
+Tushar Mallick & Handled system integration and workflow development, supported agentic AI and contextual reasoning, managed issue monitoring and resolution tracking, and carried out testing, debugging, visualisation, and performance evaluation & 25\% \\
+\hline
+Aditya Prasad Mishra & Designed the Agentic Reasoning and Decision-Making System, developed contextual reasoning and decision workflows, combined outputs from both perception agents, and implemented alerts, inspection reports, and safety notifications & 25\% \\
+\hline
+Sarbajeet Sahoo & Developed the Worker Safety Monitoring Agent (Study B), trained the YOLO-based PPE detector for helmets, safety vests, and compliance violations, and evaluated worker safety monitoring performance & 25\% \\
+\hline
+\textbf{Total} & & \textbf{100\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Directory Structure}
+
+The following directory structure represents the
+organization of the project source code and
+associated resources.
+
+\begin{singlespace}
+
+{\ttfamily
+
+\begin{lstlisting}
+Study_A_Anomaly_Detection/
+|
+|-- MLPWP_PaDiM_Bottle_Complete_Notebook.ipynb
+|-- MLPWP_PaDiM_Bottle_Results/
+|   |-- final_results.csv
+|   |-- experiment_summary.txt
+|
+Study_B_PPE_Repository/
+|
+|-- streamlit_app.py
+|-- ppe_inference.py
+|-- config.json
+|-- ppe_best.pt
+|-- person_detector.pt
+|-- requirements.txt
+|-- packages.txt
+|-- .gitignore
+|
+\end{lstlisting}
+}
+\end{singlespace}
+
+{\sloppy Study A was executed in \texttt{MLPWP\_\allowbreak{}PaDiM\_\allowbreak{}Bottle\_\allowbreak{}Complete\_\allowbreak{}Notebook.ipynb}, which outputs \texttt{final\_\allowbreak{}results.csv}, \texttt{experiment\_\allowbreak{}summary.txt}, and a bundled ZIP archive of those files. All Study B experiments were carried out in \texttt{study\_\allowbreak{}b\_\allowbreak{}ppe\_\allowbreak{}pipeline.ipynb}, which generated the saved configuration and metric records (\texttt{evaluation\_\allowbreak{}metrics.json}, \texttt{experiment\_\allowbreak{}summary.json}, \texttt{environment.json}, \texttt{requirements\_\allowbreak{}frozen.txt}, \texttt{dataset\_\allowbreak{}manifest.csv}, \texttt{split\_\allowbreak{}config.json}, and \texttt{benchmark\_\allowbreak{}results.json}), along with the visualisation plots, error-gallery images, and the \texttt{association\_\allowbreak{}manual\_\allowbreak{}template.csv} file prepared for manual scoring.}
+
+
+\section{Description of Important Files}
+
+\begin{longtable}{|p{3.5cm}|p{4cm}|p{6cm}|}
+\caption{Project File Description}\\
+\hline
+\textbf{File/Directory} &
+\textbf{Purpose} &
+\textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{File/Directory} &
+\textbf{Purpose} &
+\textbf{Description} \\
+\hline
+\endhead
+
+MLPWP\_\allowbreak{}PaDiM\_\allowbreak{}Bottle\_\allowbreak{}Complete\_\allowbreak{}Notebook.ipynb & Study A pipeline &
+Colab notebook handling dataset loading, PaDiM-style model fitting, baseline evaluation (E1), heatmap visualisation, robustness testing (E4), and result export. \\
+\hline
+
+final\_\allowbreak{}results.csv, experiment\_\allowbreak{}summary.txt & Study A results &
+Consolidated image AUROC, pixel AUROC, latency, and test image counts across the baseline and four perturbations, paired with a plain-text summary. \\
+\hline
+
+study\_\allowbreak{}b\_\allowbreak{}ppe\_\allowbreak{}pipeline.ipynb & Study B pipeline &
+Kaggle notebook covering the data audit, leakage-aware splitting, model training, evaluation, robustness checks, cross-dataset testing, benchmarking, and export. \\
+\hline
+
+streamlit\_\allowbreak{}app.py & Web application &
+Interactive Streamlit interface supporting image uploads, webcam snapshots, and video files. \\
+\hline
+
+ppe\_\allowbreak{}inference.py & Inference module &
+Exposes \texttt{predict\_\allowbreak{}frame}, returning both an annotated RGB frame and a structured summary dictionary. \\
+\hline
+
+config.json & Configuration &
+Stores the class mapping and operating thresholds used by the inference module. \\
+\hline
+
+ppe\_\allowbreak{}best.pt & PPE detector weights &
+Selected YOLOv8s checkpoint fine-tuned at 640 px (22.5 MB). \\
+\hline
+
+person\_\allowbreak{}detector.pt & Person detector weights &
+COCO-pretrained YOLOv8n checkpoint used to generate person bounding boxes (6.5 MB). \\
+\hline
+
+requirements.txt, packages.txt & Dependencies &
+Lists the Python libraries and system-level packages required for deployment. \\
+\hline
+
+evaluation\_\allowbreak{}metrics.json, experiment\_\allowbreak{}summary.json & Study B results &
+Archived quantitative metrics and overall experiment summary. \\
+\hline
+
+environment.json, requirements\_\allowbreak{}frozen.txt & Environment records &
+Snapshot of the recorded hardware specifications and exact software versions. \\
+\hline
+
+dataset\_\allowbreak{}manifest.csv, split\_\allowbreak{}config.json & Data records &
+Manifest mapping original to processed files, alongside the saved dataset split configuration. \\
+\hline
+
+association\_\allowbreak{}manual\_\allowbreak{}template.csv & Manual scoring &
+Template listing 125 person instances across 60 test images, prepared for manually auditing the association heuristic. \\
+\hline
+
+\end{longtable}
+% ===== End Appendix.tex =====
+\clearpage
+
+\end{document}
