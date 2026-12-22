@@ -70,9 +70,21 @@ To view them on GitHub, open the [`Deployment` folder](Deployment/) and select a
   <img width="1919" height="915" alt="Screenshot 2026-12-20 135609" src="https://github.com/user-attachments/assets/f961aec1-098a-4cae-827b-e09507b6cb5d" />
 
 - [Screenshot — 2026-12-20 13:56:15](Deployment/Screenshot%202026-12-20%20135615.png)
+
+  <img width="1919" height="917" alt="Screenshot 2026-12-20 135615" src="https://github.com/user-attachments/assets/27d44fb6-fb4f-455d-b44f-baebec1ac35c" />
+
 - [Screenshot — 2026-12-20 13:56:43](Deployment/Screenshot%202026-12-20%20135643.png)
+
+  <img width="1919" height="919" alt="Screenshot 2026-12-20 135643" src="https://github.com/user-attachments/assets/dbf5ccd0-31c2-4535-8925-75a124b6a4fa" />
+
 - [Screenshot — 2026-12-20 13:57:09](Deployment/Screenshot%202026-12-20%20135709.png)
+
+  <img width="1919" height="917" alt="Screenshot 2026-12-20 135709" src="https://github.com/user-attachments/assets/d6d0cb9d-e1b5-4405-a828-f682376b4999" />
+
 - [Screenshot — 2026-12-20 13:57:13](Deployment/Screenshot%202026-12-20%20135713.png)
+
+- <img width="1919" height="918" alt="Screenshot 2026-12-20 135713" src="https://github.com/user-attachments/assets/985252ed-fff2-432c-a654-178ec5539c57" />
+
 
 The [`Deployment/visualizations/`](Deployment/visualizations/) folder contains the supporting analysis images. Start with `audit_overview.png`, `split_samples.png`, and `background_samples.png` for data/split context; compare `training_baseline_yolov8s_640.png` with `training_improved_yolov8s_960.png` for training curves; use `robustness_degradation.png` for perturbation results; and review the `error_test_*.png` and `error_val_*.png` files for example false negatives and false positives. `inference_demo.png` shows an inference example.
 
