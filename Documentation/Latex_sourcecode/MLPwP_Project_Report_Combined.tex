@@ -1,0 +1,377 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec, blindtext, color, float}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{pdflscape}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage{listings}
+
+
+
+\definecolor{CoverPageColor}{RGB}{6, 60, 55}
+
+
+\titleformat
+  {\chapter}              % command
+  [display]               % shape
+  {\centering\bfseries\Huge}        % format applied to label and title
+  {Chapter \thechapter}   % label
+  {0pt}                   % sep (zero separation)
+  {% before-code: top rule, then center immediately
+    \centering
+  }
+
+\titlespacing*{\chapter}
+{0pt}    % left
+{0pt}    % space before title
+{20pt}   % space after title
+
+\titlespacing*{\section}{0pt}{2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{2ex}{1ex}
+  
+\begin{document}
+\
+\begin{landscape}
+\include{Coverpage11}
+\end{landscape}
+
+\pagecolor{white}
+\color{black}
+
+\clearpage
+% ===== Begin Front_Matter.tex =====
+% Title Info
+\pagenumbering{gobble}
+\begin{center}
+
+\vfill
+Project Report on \\[0.5cm]
+{\Huge \textbf{Title of the Project}}\\[0.5cm]
+
+{\large Submitted for the Course} \\
+{\Large \textbf{\textit{Machine Learning Projects with Python \\ (CSE4192)}\\[0.5cm]}}
+
+\textbf{\textit{Submitted by:}}\\
+\begin{large}
+\textbf{Student1 Name} (\textbf{Regd. No: })\\[0.1cm]
+\textbf{Student2 Name} (\textbf{Regd. No: })\\[0.1cm]
+\textbf{Student3 Name} (\textbf{Regd. No: })\\[0.1cm]
+\textbf{Student4 Name} (\textbf{Regd. No: })\\[1cm]
+\end{large}
+\textbf{\textit{Supervised by:}}\\[0.3cm]
+
+{\large \textbf{Supervisor's Name}} \\
+\textbf{Designation} (\textbf{Regd. No: })\\[0.5cm]
+\includegraphics[width=5cm]{Logo.png}\\[0.5cm]
+
+{ \large \textbf{Centre for Artificial Intelligence \\ \& Machine Learning}}\\
+{ {Department of Computer Science \& Engineering}}\\
+{ {Faculty of Engineering and Technology}}\\
+\Large
+{\textbf{Siksha ‘O’ Anusandhan \\ (Deemed to be University)}}\\
+{Bhubaneswar, Odisha}\\
+{\small December 2026}
+\vfill
+
+\end{center}
+
+
+\setstretch{1.5}
+
+
+\chapter*{CERTIFICATE}
+
+\begin{center}
+	\includegraphics[width=5cm]{Logo.png}
+\end{center} 
+
+
+
+\noindent This is to certify that the project report titled “\textbf{Project Title}” being submitted by \textbf{Student names} of \textbf{Section - XX} to the \textbf{Institute of Technical Education and Research, Siksha ‘O’ Anusandhan (Deemed to be University) }, Bhubaneswar for the partial fulfillment for the course on \textbf{Machine Learning Projects with Python (CSE4192)} is a record of original confide work carried out by them under my supervision and guidance. The project work, in my opinion, has reached the requisite standard fulfilling the requirements for the Degree of \textbf{Bachelor of Technology} in \textbf{Computer Science \& Engineering (Specialization: Artificial Intelligence \& Machine Learning)}. \\[0.3cm]
+
+\noindent The results contained in this project work have not been submitted in part or full to any other University or Institute for the award of any degree or diploma.
+
+\vfill{}
+
+\noindent\begin{tabular}{p{15cm} p{0.0cm}}
+\rule{6.2cm}{0.5pt} & \\
+\textbf{NAME OF SUPERVISOR} &\\
+Designation &\\
+Centre for Artificial Intelligence and Machine Learning &\\
+Department of Computer Science \& Engineering &\\
+Faculty of Engineering \& Technology, Institute of Technical Education and Research &\\
+\textbf{Siksha `O' Anusandhan (Deemed to be University),  Bhubaneswar}
+&\\
+
+\end{tabular}
+
+
+
+\chapter*{ACKNOWLEDGEMENT}
+\vfill
+\begin{center}
+\begin{tabular}{p{5.2cm}p{5.8cm}p{3.2cm}}
+\textbf{Name of Student} & \textbf{Roll No.} & \textbf{Signature} \\[1em]
+Student 1 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+Student 2 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+Student 3 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+Student 4 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+\end{tabular}
+\end{center}
+\vspace{1cm}
+\noindent\textbf{Date:} \rule{5cm}{0.2pt} \hfill \textbf{Place:} \rule{5cm}{0.2pt}
+
+
+\chapter*{DECLARATION}
+We declare that this written submission represents our ideas in our own words and where other’s ideas or words have been included, we have adequately cited and referenced the original sources. We also declare that we have adhered to all principles of academic honesty and integrity and have not misrepresented or fabricated or falsified any idea/fact/source in our submission. We understand that any violation of 
+the above will cause for disciplinary action by the University and can also evoke penal action from the sources which have not been properly cited or from whom proper permission has not been taken when needed.
+\vspace{1cm}
+
+\begin{center}
+\begin{tabular}{p{5.2cm}p{5.8cm}p{3.2cm}}
+\textbf{Name of Student} & \textbf{Roll No.} & \textbf{Signature} \\[1em]
+Student 1 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+Student 2 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+Student 3 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+Student 4 & Reg. No.& \rule{3.2cm}{0.2pt} \\[1em]
+\end{tabular}
+\end{center}
+\vspace{1cm}
+\noindent\textbf{Date:} \rule{5cm}{0.2pt} \hfill \textbf{Place:} \rule{5cm}{0.2pt}
+% ===== End Front_Matter.tex =====
+\clearpage
+\newpage
+\chapter*{Abstract}
+
+\vspace{2cm}
+\section*{Keywords:}
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+
+\newpage
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+
+
+\newpage
+\pagenumbering{arabic} 
+% ---------- Section 1 ----------
+\clearpage
+% ===== Begin Chapters.tex =====
+\chapter{INTRODUCTION}
+\section{Introduction}
+\section{Problem Statement}
+\section{Motivations and Objectives}
+\section{Scope and Significance of the Work}
+\section{Organisation of the Report}
+
+\chapter{REVIEW OF LITERATURE}
+\section{Literature Survey}
+\section{Research Gaps and Problem Identification}
+
+
+\chapter{MATERIALS AND METHODS}
+\section{Dataset Description}
+\section{System Architecture}
+\section{Methodology}
+\section{Tools, Technologies and Frameworks Used}
+\section{Performance Metrics}
+
+
+\chapter{EXPERIMENTATION AND RESULTS}
+\section{Experimental Setup}
+\section{Parameter Settings}
+\section{Implementation Details}
+\section{Results and Outputs}
+\section{Result Analysis and Validation}
+
+\chapter{CONCLUSION AND FUTURE SCOPES}
+\section{Summary of Findings}
+\section{Limitations of the Work}
+\section{Scope for Future Enhancements}
+
+
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{enumerate}[label={[{\arabic*}]}]
+	\item{} Author(s) (Year), `\textit{Title}', Publisher, Vol.\_\_, Issue \_\_, pp \_\_
+    \item{} Author(s) (Year), `\textit{Title}', Publisher, Vol.\_\_, Issue \_\_, pp \_\_
+    \item{} Author(s) (Year), `\textit{Title}', Publisher, Vol.\_\_, Issue \_\_, pp \_\_
+    \item{} Author(s) (Year), `\textit{Title}', Publisher, Vol.\_\_, Issue \_\_, pp \_\_
+\end{enumerate}
+	
+% ===== End Chapters.tex =====
+\clearpage
+
+\appendix
+
+\renewcommand{\chaptername}{Appendix}
+\renewcommand{\thechapter}{\Alph{chapter}}
+
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\clearpage
+% ===== Begin Appendix.tex =====
+\chapter{Appendix}
+
+\section{Contribution Summary}
+
+\begin{table}[H]
+\centering
+\caption{Contribution Distribution}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Student Name} &
+\textbf{Major Responsibility} &
+\textbf{Contribution (\%)} \\
+\hline
+Student 1 & & \% \\
+\hline
+Student 2 &  & \% \\
+\hline
+Student 3 &  & \% \\
+\hline
+Student 4 &  & \% \\
+\hline
+\textbf{Total} & & \textbf{100\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Directory Structure}
+
+The following directory structure represents the
+organization of the project source code and
+associated resources.
+
+\begin{singlespace}
+
+{\ttfamily
+
+\begin{lstlisting}
+Project_Name/
+|
+|-- README.md
+|-- requirements.txt
+|-- config/
+|   |-- config.yaml
+|
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|   |-- external/
+|
+|-- notebooks/
+|   |-- data_analysis.ipynb
+|   |-- model_training.ipynb
+|
+|-- src/
+|   |-- preprocessing.py
+|   |-- feature_extraction.py
+|   |-- model.py
+|   |-- train.py
+|   |-- predict.py
+|
+|-- models/
+|   |-- trained_model.pkl
+|
+|-- app/
+|   |-- app.py
+|   |-- templates/
+|   |-- static/
+|
+|-- tests/
+|   |-- test_preprocessing.py
+|   |-- test_model.py
+|
+|-- results/
+|   |-- graphs/
+|   |-- evaluation/
+|
+|-- docs/
+|   |-- project_report.pdf
+|
+\end{lstlisting}
+}
+\end{singlespace}
+
+
+\section{Description of Important Files}
+
+\begin{longtable}{|p{3.5cm}|p{4cm}|p{6cm}|}
+\caption{Project File Description}\\
+\hline
+\textbf{File/Directory} &
+\textbf{Purpose} &
+\textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{File/Directory} &
+\textbf{Purpose} &
+\textbf{Description} \\
+\hline
+\endhead
+
+README.md & Project overview &
+Contains project introduction, installation instructions and usage guidelines. \\
+\hline
+
+requirements.txt & Dependencies &
+Lists the required Python libraries and their versions. \\
+\hline
+
+data/ & Dataset storage &
+Contains raw and processed datasets. \\
+\hline
+
+src/ & Source code &
+Contains implementation of preprocessing, model training and prediction. \\
+\hline
+
+models/ & Model storage &
+Stores trained model weights and related files. \\
+\hline
+
+app/ & Application &
+Contains application interface and deployment-related files. \\
+\hline
+
+tests/ & Testing &
+Contains unit and integration test scripts. \\
+\hline
+
+results/ & Output &
+Contains experimental results, graphs and evaluation reports. \\
+\hline
+
+\end{longtable}
+% ===== End Appendix.tex =====
+\clearpage
+
+
+
+
+
+\end{document}
