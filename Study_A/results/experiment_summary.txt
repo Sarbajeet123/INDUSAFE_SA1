@@ -1,0 +1,31 @@
+
+INDUSAFE AI - STUDY A
+PaDiM Industrial Anomaly Detection
+MVTec AD - Bottle Category
+
+MODEL
+Frozen ImageNet-pretrained ResNet-18 + PaDiM
+
+DATASET
+Normal training images: 209
+Test images: 83
+
+BASELINE RESULTS
+Image AUROC: 0.9976
+Pixel AUROC: 0.9821
+CPU inference latency: 123.73 ms/image
+
+ROBUSTNESS RESULTS
+            Experiment                  Condition/category  Image AUROC  Pixel AUROC  Latency (ms/image)  Test images
+E1 – Standard baseline Original MVTec AD Bottle test split     0.997619     0.982079          123.729218           83
+       E4 – Robustness                Brightness reduction     0.983333     0.956866            1.751990           83
+       E4 – Robustness                       Gaussian blur     0.996825     0.982317            1.738630           83
+       E4 – Robustness                      Gaussian noise     0.996825     0.978892            1.476157           83
+       E4 – Robustness                Resolution reduction     0.997619     0.982279            1.701837           83
+
+EXPERIMENT SCOPE
+The evaluation covers the MVTec AD Bottle category.
+Training uses normal samples only.
+Four controlled imaging perturbations were evaluated.
+
+All results represent the recorded experimental run.
