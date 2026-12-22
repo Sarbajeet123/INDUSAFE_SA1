@@ -67,6 +67,8 @@ The PPE model detects helmets and vests. Worker detection uses a separate COCO-p
 To view them on GitHub, open the [`Deployment` folder](Deployment/) and select a PNG. GitHub displays an image preview; use the image's **Download** or **Raw** option to inspect it at full resolution. The timestamped screenshots are:
 
 - [Screenshot — 2026-12-20 13:56:09](Deployment/Screenshot%202026-12-20%20135609.png)
+  <img width="1919" height="915" alt="Screenshot 2026-12-20 135609" src="https://github.com/user-attachments/assets/f961aec1-098a-4cae-827b-e09507b6cb5d" />
+
 - [Screenshot — 2026-12-20 13:56:15](Deployment/Screenshot%202026-12-20%20135615.png)
 - [Screenshot — 2026-12-20 13:56:43](Deployment/Screenshot%202026-12-20%20135643.png)
 - [Screenshot — 2026-12-20 13:57:09](Deployment/Screenshot%202026-12-20%20135709.png)
