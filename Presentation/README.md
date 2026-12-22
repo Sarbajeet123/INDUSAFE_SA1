@@ -4,17 +4,17 @@
 
 This folder contains the official project presentation of **INDUSAFE AI**, developed by **Team Vajra** as part of the Machine Learning Projects with Python (CSE4192) minor project.
 
-INDUSAFE AI is an Agentic AI-based framework envisioned to advance industrial quality inspection, workplace safety monitoring, automated anomaly detection and intelligent decision support.
+INDUSAFE AI is an Agentic AI-based framework envisioned to advance industrial quality inspection, workplace safety monitoring, automated anomaly detection, risk assessment and intelligent decision support.
 
-The presentation covers the research motivation, existing methodologies, proposed system architecture, implementation, experimental evaluation, findings, limitations and future development roadmap.
+The presentation covers the research motivation, literature review, proposed architecture, implementation, experimental evaluation, findings, limitations and future development roadmap.
 
 ## Presentation Files
 
-Two formats are available for convenient access:
+Both PowerPoint and PDF formats are provided for convenient access.
 
 | File | Format | Purpose |
 |---|---|---|
-| `A-105_PPT_Minorproject.pptx` | PowerPoint | Editable presentation slides |
+| `A-105_PPT_Minorproject.pptx` | PPTX | Editable project presentation |
 | `A-105_PPT_7thSem_MLPWP_MinorProject2A1.pdf` | PDF | Read-only presentation for viewing and sharing |
 
 ## Topics Covered
@@ -30,26 +30,45 @@ Two formats are available for convenient access:
 9. Application demonstrations and inference performance.
 10. Minor-project implementation roadmap.
 11. Future major-project roadmap and Agentic AI integration.
-12. Conclusions, limitations and references.
+12. Conclusion, limitations and references.
 
 ## Key Research Components
 
-- **Industrial Anomaly Detection:** PaDiM with a frozen ResNet-18 feature extractor.
-- **Worker Safety Monitoring:** YOLOv8s-based helmet and safety-vest detection with person-level association.
-- **Future Integration:** Unified perception agents, contextual reasoning, incident prioritisation, reporting and human-supervised decision support.
+### Study A – Industrial Anomaly Detection
+- PaDiM-based anomaly detection.
+- Frozen ImageNet-pretrained ResNet-18 feature extractor.
+- Image-level anomaly scoring.
+- Pixel-level defect localisation through heatmaps.
 
-## Team Vajra
+### Study B – PPE Detection and Compliance
+- YOLOv8s-based helmet and safety-vest detection.
+- Separate person detection.
+- Geometric person-to-PPE association.
+- Worker-level compliance estimation.
 
-| Member | Responsibilities |
+### Future Development
+- Integration of specialised perception agents.
+- Context-aware Agentic AI reasoning.
+- Risk assessment and incident prioritisation.
+- Automated reporting and safety alerts.
+- Human-supervised decision-making and incident tracking.
+
+## Team Vajra – Roles and Responsibilities
+
+| Team Member | Role and Responsibilities |
 |---|---|
-| Priyanshu Pratik | Team Lead, PaDiM, PPT Preparation and Overall Project Management |
-| Tushar Mallick | YOLOv8s Implementation |
-| Aditya Prasad Mishra | Deployment and Image Loading |
-| Sarbajeet Sahoo | Bug Fixing and Report Preparation |
+| **Priyanshu Pratik** | Team Lead, PaDiM Anomaly Detection, PPT Preparation, Overall Project Management and Roadmap Supervision |
+| **Tushar Mallick** | YOLOv8s Implementation and PPE Detection |
+| **Aditya Prasad Mishra** | Project Report Preparation and Documentation |
+| **Sarbajeet Sahoo** | Bug Fixing and Image Deployment |
 
-**Project Supervisor:** Dr. Abdul Atif Khan, Assistant Professor
+## Academic Information
 
-**Institution:** ITER, Siksha 'O' Anusandhan (Deemed to be University), Bhubaneswar.
+- **Course:** Machine Learning Projects with Python (CSE4192)
+- **Department:** Computer Science and Engineering
+- **Specialisation:** Artificial Intelligence and Machine Learning
+- **Institution:** ITER, Siksha 'O' Anusandhan (Deemed to be University), Bhubaneswar
+- **Project Supervisor:** Dr. Abdul Atif Khan, Assistant Professor
 
 ---
 
