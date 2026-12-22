@@ -1,0 +1,2 @@
+Experiment,Dataset/category,Image AUROC,Pixel AUROC,Latency (ms/image),Test images
+E1 – MVTec AD Bottle baseline,MVTec AD / bottle,0.9976190476190476,0.9820788627351675,123.72921808433735,83
